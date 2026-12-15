@@ -71,7 +71,7 @@
   --radius: 1rem;
   --shadow: 0 1px 2px rgb(23 50 90 / 0.06), 0 8px 24px rgb(23 50 90 / 0.06);
   --shadow-hover: 0 2px 4px rgb(23 50 90 / 0.08), 0 16px 40px rgb(23 50 90 / 0.12);
-  --nav-height: 94px;
+  --nav-height: 82px;
 
   /* Propres au blog */
   --reading: 46rem;      /* largeur de la colonne de texte */
@@ -130,19 +130,28 @@ img { max-width: 100%; height: auto; }
 
 
 /* 4. En-tête -----------------------------------------------------------------
-   Copie de la section 5 de website/static/css/style.css :
-   les deux doivent rester identiques. */
+   À reprendre à l'identique dans website/static/css/style.css (section 5).
+   Barre translucide et floutée ; une bordure et une ombre apparaissent quand
+   on descend dans la page (classe .navbar-shrink posée par le JavaScript). */
 
 #mainNav {
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  padding: 1rem;
-  font-family: var(--font-nav);
-  font-size: 1rem;
+  padding-block: 0.75rem;
+  font-family: var(--font-body);
   line-height: 1.5;
-  background: var(--ghost);
+  background: rgb(248 248 255 / 0.82);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: padding 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   view-transition-name: header;
+}
+#mainNav.navbar-shrink,
+#mainNav.is-open {
+  border-bottom-color: var(--line);
+  box-shadow: 0 6px 24px rgb(23 50 90 / 0.06);
 }
 
 #mainNav .container {
@@ -150,78 +159,100 @@ img { max-width: 100%; height: auto; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  max-width: 540px;
-  padding-inline: 0;
+  gap: 0 1rem;
 }
-@media (min-width: 768px) { #mainNav .container { max-width: 720px; } }
-@media (min-width: 992px) { #mainNav .container { max-width: 960px; padding-inline: 12px; } }
-@media (min-width: 1200px) { #mainNav .container { max-width: 1140px; } }
 
-#mainNav .navbar-brand { display: inline-block; padding-block: 0.3125rem; font-size: 1.25rem; }
-#mainNav .navbar-brand img { height: 1.5rem; width: auto; vertical-align: middle; }
+#mainNav .navbar-brand { display: inline-flex; align-items: center; padding-block: 0.25rem; }
+#mainNav .navbar-brand img { height: 1.5rem; width: auto; transition: height 0.3s ease; }
 
+/* Bouton menu (mobile) : icône « burger » qui devient une croix */
 #mainNav .navbar-toggler {
-  display: inline-flex;
-  padding: 0.75rem;
-  font-size: 0.75rem;
-  border: 0;
-  border-radius: 0.25rem;
-  background: var(--green);
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #fff;
   cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
 }
+#mainNav .navbar-toggler:hover { border-color: var(--green); }
 #mainNav .navbar-toggler-icon {
-  width: 1.5em;
-  height: 1.5em;
-  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,.9)' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center / 100% no-repeat;
+  width: 1.4rem;
+  height: 1.4rem;
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3cpath stroke='%2317325a' stroke-linecap='round' stroke-width='2' d='M4 7h16M4 12h16M4 17h16'/%3e%3c/svg%3e") center / 100% no-repeat;
+}
+#mainNav.is-open .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3cpath stroke='%2317325a' stroke-linecap='round' stroke-width='2' d='M6 6l12 12M18 6L6 18'/%3e%3c/svg%3e");
 }
 
 #mainNav .navbar-collapse { display: none; flex-basis: 100%; }
-#mainNav.is-open .navbar-collapse { display: block; }
+#mainNav.is-open { background: var(--ghost); }
+#mainNav.is-open .navbar-collapse { display: block; animation: nav-open 0.2s ease-out; }
+@keyframes nav-open { from { opacity: 0; transform: translateY(-0.5rem); } }
 
 #mainNav .navbar-nav { margin: 0; padding: 0; list-style: none; }
 #mainNav .nav-item { position: relative; }
 
+/* Liens : casse normale, pastille au survol, pastille verte pour la page en cours */
 #mainNav .nav-link {
-  display: block;
-  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
   font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.0625em;
-  text-transform: uppercase;
+  font-weight: 500;
   text-decoration: none;
-  color: var(--blue);
+  color: var(--navy);
+  border-radius: 999px;
   cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
 }
-#mainNav .nav-link.active,
-#mainNav .nav-link:hover { color: var(--green); }
+#mainNav .nav-link:hover,
+#mainNav .nav-item:focus-within > .nav-link { color: var(--green-dark); background: rgb(23 50 90 / 0.05); }
+#mainNav .nav-link.active { color: var(--green-dark); background: var(--green-pale); font-weight: 600; }
 
+/* Lien « Contact » mis en avant comme un bouton du site */
+#mainNav .nav-link--cta { color: #fff; background: var(--green-dark); font-weight: 600; }
+#mainNav .nav-link--cta:hover,
+#mainNav .nav-link--cta.active { color: #fff; background: var(--green-darker); }
+
+/* Chevron des menus déroulants */
 #mainNav .dropdown-toggle::after {
   content: "";
-  display: inline-block;
-  margin-left: 0.44em;
-  vertical-align: 0.255em;
-  border-top: 0.3em solid;
-  border-inline: 0.3em solid transparent;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: -0.2rem 0 0 0.1rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
 }
 
 #mainNav .dropdown-menu {
   margin: 0;
-  padding: 0.5rem 0;
-  min-width: 10rem;
+  padding: 0.4rem;
+  min-width: 17rem;
   list-style: none;
-  font-size: 1rem;
   background: #fff;
-  border: 1px solid rgb(0 0 0 / 0.15);
-  border-radius: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  box-shadow: var(--shadow-hover);
 }
 #mainNav .dropdown-item {
   display: block;
-  padding: 0.25rem 1.5rem;
-  color: #212529;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
+  border-radius: 0.6rem;
+  transition: color 0.2s, background-color 0.2s;
 }
-#mainNav .dropdown-item:hover { background: #f8f9fa; color: #16181b; }
+#mainNav .dropdown-item:hover { color: var(--green-dark); background: var(--green-pale); }
 #mainNav .lang-menu { min-width: 0; }
 #mainNav .lang-menu .dropdown-item { text-align: center; }
 
@@ -230,42 +261,57 @@ img { max-width: 100%; height: auto; }
   width: 1.5rem;
   height: 1.125rem;
   object-fit: cover;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
   vertical-align: middle;
 }
 
+/* Grand écran : liens en ligne, menus déroulants en carte flottante */
 @media (min-width: 992px) {
-  #mainNav {
-    padding-block: 1.5rem;
-    transition: padding 0.3s ease-in-out;
-  }
-  #mainNav .navbar-brand { font-size: 1.5rem; }
-  #mainNav .navbar-brand img { height: 2rem; transition: height 0.3s ease-in-out; }
-  #mainNav.navbar-shrink { padding-block: 1rem; }
-  #mainNav.navbar-shrink .navbar-brand img { height: 1.5rem; }
+  #mainNav { padding-block: 1.1rem; }
+  #mainNav.navbar-shrink { padding-block: 0.6rem; }
+  #mainNav .navbar-brand img { height: 2rem; }
+  #mainNav.navbar-shrink .navbar-brand img { height: 1.6rem; }
 
   #mainNav .navbar-toggler { display: none; }
   #mainNav .navbar-collapse { display: block; flex-basis: auto; }
-  #mainNav .navbar-nav { display: flex; gap: 1rem; }
-  #mainNav .nav-link { padding-inline: 0.5rem; }
+  #mainNav .navbar-nav { display: flex; align-items: center; gap: 0.25rem; }
+  #mainNav .nav-item:has(.nav-link--cta) { margin-left: 0.5rem; }
 
   #mainNav .dropdown-menu {
-    display: none;
     position: absolute;
-    top: 100%;
-    left: 0;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, -0.4rem);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
   }
+  /* Pont invisible pour ne pas perdre le survol entre le lien et le menu */
+  #mainNav .dropdown-menu::before { content: ""; position: absolute; inset: -0.6rem 0 100%; }
   #mainNav .nav-item:hover > .dropdown-menu,
-  #mainNav .nav-item:focus-within > .dropdown-menu { display: block; }
+  #mainNav .nav-item:focus-within > .dropdown-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  #mainNav .nav-item:hover > .dropdown-toggle::after,
+  #mainNav .nav-item:focus-within > .dropdown-toggle::after { transform: translateY(0.2rem) rotate(225deg); }
+  #mainNav .lang-menu { left: auto; right: 0; transform: translateY(-0.4rem); }
+  #mainNav .nav-item:hover > .lang-menu,
+  #mainNav .nav-item:focus-within > .lang-menu { transform: none; }
 }
 
+/* Petit écran : panneau déroulé sous la barre, liens en lignes pleine largeur */
 @media (max-width: 991.98px) {
-  :root { --nav-height: 74px; }
-  #mainNav .navbar-nav { padding-top: 0.5rem; }
-  #mainNav .dropdown-menu { border: 0; background: transparent; }
+  :root { --nav-height: 70px; }
+  #mainNav .navbar-nav { display: grid; gap: 0.15rem; padding-block: 0.75rem 0.5rem; }
+  #mainNav .nav-link { padding: 0.7rem 0.9rem; border-radius: 0.75rem; }
+  #mainNav .dropdown-toggle::after { margin-left: auto; }
+  #mainNav .dropdown-menu { padding: 0 0 0.25rem 0.9rem; border: 0; box-shadow: none; background: transparent; min-width: 0; }
+  #mainNav .dropdown-item { white-space: normal; color: var(--muted); }
+  #mainNav .nav-link--cta { justify-content: center; margin-top: 0.5rem; }
   #mainNav .lang-menu { display: flex; padding-top: 0; }
-  #mainNav .lang-menu .dropdown-item { padding-inline: 0.75rem 0; }
 }
 
 
