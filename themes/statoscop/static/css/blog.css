@@ -71,7 +71,7 @@
   --radius: 1rem;
   --shadow: 0 1px 2px rgb(23 50 90 / 0.06), 0 8px 24px rgb(23 50 90 / 0.06);
   --shadow-hover: 0 2px 4px rgb(23 50 90 / 0.08), 0 16px 40px rgb(23 50 90 / 0.12);
-  --nav-height: 112px;
+  --nav-height: 88px;
 
   /* Propres au blog */
   --reading: 46rem;      /* largeur de la colonne de texte */
@@ -201,8 +201,8 @@ img { max-width: 100%; height: auto; }
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
+  padding: 0.55rem 1rem;
+  font-size: 1.1rem;
   font-weight: 500;
   text-decoration: none;
   color: var(--navy);
@@ -244,7 +244,7 @@ img { max-width: 100%; height: auto; }
 #mainNav .dropdown-item {
   display: block;
   padding: 0.55rem 0.85rem;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 500;
   color: var(--ink);
   text-decoration: none;
@@ -268,10 +268,10 @@ img { max-width: 100%; height: auto; }
 
 /* Grand écran : liens en ligne, menus déroulants en carte flottante */
 @media (min-width: 992px) {
-  #mainNav { padding-block: 1.85rem; }
-  #mainNav.navbar-shrink { padding-block: 0.9rem; }
-  #mainNav .navbar-brand img { height: 2.75rem; }
-  #mainNav.navbar-shrink .navbar-brand img { height: 2rem; }
+  #mainNav { padding-block: 1.25rem; }
+  #mainNav.navbar-shrink { padding-block: 0.7rem; }
+  #mainNav .navbar-brand img { height: 2.4rem; }
+  #mainNav.navbar-shrink .navbar-brand img { height: 1.9rem; }
   #mainNav .navbar-nav { gap: 0.35rem; }
 
   #mainNav .navbar-toggler { display: none; }
@@ -305,9 +305,9 @@ img { max-width: 100%; height: auto; }
 
 /* Petit écran : panneau déroulé sous la barre, liens en lignes pleine largeur */
 @media (max-width: 991.98px) {
-  :root { --nav-height: 84px; }
-  #mainNav { padding-block: 1.15rem; }
-  #mainNav .navbar-brand img { height: 2rem; }
+  :root { --nav-height: 78px; }
+  #mainNav { padding-block: 1rem; }
+  #mainNav .navbar-brand img { height: 1.85rem; }
   #mainNav .navbar-nav { display: grid; gap: 0.15rem; padding-block: 0.75rem 0.5rem; }
   #mainNav .nav-link { padding: 0.7rem 0.9rem; border-radius: 0.75rem; }
   #mainNav .dropdown-toggle::after { margin-left: auto; }
