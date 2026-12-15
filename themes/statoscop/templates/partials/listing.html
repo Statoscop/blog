@@ -1,22 +1,26 @@
-{# Liste d'articles : en-tête, filtres, grille de cartes en deux colonnes, pagination.
-   Variables attendues : list_eyebrow, list_title, list_lead #}
+{# Liste d'articles : en-tête, puis navigation latérale et grille de cartes en deux colonnes.
+   Variables attendues : list_eyebrow, list_title, list_lead (facultatif) #}
 {% import 'partials/macros.html' as m with context %}
 <section class="hero hero--blog">
   <div class="container">
     <span class="eyebrow">{{ list_eyebrow }}</span>
     <h1>{{ list_title }}</h1>
     {% if list_lead %}<p class="lead">{{ list_lead }}</p>{% endif %}
-    {% include 'partials/filters.html' %}
   </div>
 </section>
 
 <section class="section section--tight">
-  <div class="container">
-    <div class="post-grid">
-      {% for article in articles_page.object_list %}
-        {% include 'partials/card.html' %}
-      {% endfor %}
+  <div class="container blog-layout">
+    <aside class="blog-sidebar">
+      {% include 'partials/filters.html' %}
+    </aside>
+    <div class="blog-main">
+      <div class="post-grid">
+        {% for article in articles_page.object_list %}
+          {% include 'partials/card.html' %}
+        {% endfor %}
+      </div>
+      {% include 'partials/pagination.html' %}
     </div>
-    {% include 'partials/pagination.html' %}
   </div>
 </section>

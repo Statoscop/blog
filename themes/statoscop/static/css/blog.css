@@ -411,27 +411,93 @@ img { max-width: 100%; height: auto; }
 .icon-link svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
 
 
-/* 7. Filtres (catégories, auteurs) ------------------------------------------- */
+/* 7. Navigation latérale (catégories, auteurs) ------------------------------ */
 
-.filters {
-  display: grid;
-  gap: 0.9rem;
-  margin-top: 2.25rem;
-}
-.filters__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1rem;
-}
-.filters__label {
-  flex-basis: 100%;
+/* Libellé en petites capitales, réutilisé par le bloc de partage */
+.filters__label,
+.side-nav__title {
+  margin: 0;
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.blog-layout {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 992px) {
+  .blog-layout { grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; }
+  .blog-sidebar {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+  }
+}
+
+.side-nav { display: grid; gap: 1.75rem; }
+.side-nav__group { display: grid; gap: 0.6rem; }
+
+.side-nav__back {
+  justify-self: start;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--green-dark);
+}
+.side-nav__back:hover { color: var(--green-darker); }
+
+/* Petit écran : pastilles qui passent à la ligne au-dessus des cartes */
+.side-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.side-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  color: var(--blue-dark);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.side-nav__link span { font-size: 0.8em; font-weight: 600; color: var(--muted); }
+.side-nav__link:hover { color: var(--green-dark); border-color: var(--green); }
+.side-nav__link.is-active { color: #fff; background: var(--green-dark); border-color: var(--green-dark); }
+.side-nav__link.is-active span { color: rgb(255 255 255 / 0.8); }
+.side-nav__group--secondary .side-nav__link { padding: 0.3rem 0.8rem; font-size: 0.875rem; }
+
+/* Grand écran : liste verticale, compteur aligné à droite */
+@media (min-width: 992px) {
+  .side-nav__list { flex-direction: column; flex-wrap: nowrap; gap: 0.15rem; margin-inline: -0.75rem; }
+  .side-nav__link,
+  .side-nav__group--secondary .side-nav__link {
+    display: flex;
+    padding: 0.45rem 0.75rem;
+    border-color: transparent;
+    border-radius: 0.6rem;
+    background: transparent;
+  }
+  .side-nav__group--secondary .side-nav__link { font-size: 0.9rem; color: var(--muted); }
+  .side-nav__link:hover { background: var(--green-pale); border-color: transparent; }
+  .side-nav .side-nav__link.is-active { color: #fff; background: var(--green-dark); }
+  .side-nav__group + .side-nav__group { padding-top: 1.5rem; border-top: 1px solid var(--line); }
 }
 
 
@@ -836,7 +902,7 @@ img { max-width: 100%; height: auto; }
 }
 
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-.share .filters__label { flex-basis: auto; margin-right: 0.25rem; }
+.share .filters__label { margin-right: 0.25rem; }
 
 .post-nav {
   display: grid;

@@ -1,13 +1,18 @@
 {% extends "base.html" %}
 {% import 'partials/macros.html' as m with context %}
 
-{% block title %}Auteurs - Le blog de Statoscop{% endblock %}
+{% block title %}Catégories et auteurs - Le blog de Statoscop{% endblock %}
 
 {% block content %}
 <section class="hero hero--blog">
   <div class="container">
     <span class="eyebrow">Le blog de Statoscop</span>
     <h1>Catégories et auteurs</h1>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
     {% include 'partials/filters.html' %}
   </div>
 </section>

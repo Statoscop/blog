@@ -1,19 +1,24 @@
-{# Navigation par catégorie (principale) puis par auteur (secondaire) #}
-<nav class="filters" aria-label="Parcourir le blog">
-  <div class="filters__row">
-    <span class="filters__label">Catégories</span>
-    <ul class="pills">
-      <li><a class="pill{% if page_name == 'index' %} is-active{% endif %}" href="{{ SITEURL }}/">Tous les articles <span>{{ authors|map('last')|map('length')|sum }}</span></a></li>
+{# Navigation latérale : catégories (principale) puis auteurs (secondaire).
+   Hors de l'accueil, un lien ramène à la liste complète. #}
+<nav class="side-nav" aria-label="Parcourir le blog">
+  {% if page_name != 'index' %}
+  <a class="side-nav__back" href="{{ SITEURL }}/">← Retour à l'accueil du blog</a>
+  {% endif %}
+  <div class="side-nav__group">
+    <h2 class="side-nav__title">Catégories</h2>
+    <ul class="side-nav__list">
       {% for cat, cat_articles in categories|sort %}
-      <li><a class="pill{% if category is defined and category == cat %} is-active{% endif %}" href="{{ SITEURL }}/{{ cat.url }}"{% if category is defined and category == cat %} aria-current="page"{% endif %}>{{ cat }} <span>{{ cat_articles|count }}</span></a></li>
+      {% set current = category is defined and category == cat %}
+      <li><a class="side-nav__link{% if current %} is-active{% endif %}" href="{{ SITEURL }}/{{ cat.url }}"{% if current %} aria-current="page"{% endif %}>{{ cat }} <span>{{ cat_articles|count }}</span></a></li>
       {% endfor %}
     </ul>
   </div>
-  <div class="filters__row filters__row--secondary">
-    <span class="filters__label">Auteurs</span>
-    <ul class="pills pills--small">
+  <div class="side-nav__group side-nav__group--secondary">
+    <h2 class="side-nav__title">Auteurs</h2>
+    <ul class="side-nav__list">
       {% for a, a_articles in authors|sort %}
-      <li><a class="pill{% if author is defined and author == a %} is-active{% endif %}" href="{{ SITEURL }}/{{ a.url }}"{% if author is defined and author == a %} aria-current="page"{% endif %}>{{ m.author_name(a) }} <span>{{ a_articles|count }}</span></a></li>
+      {% set current = author is defined and author == a %}
+      <li><a class="side-nav__link{% if current %} is-active{% endif %}" href="{{ SITEURL }}/{{ a.url }}"{% if current %} aria-current="page"{% endif %}>{{ m.author_name(a) }} <span>{{ a_articles|count }}</span></a></li>
       {% endfor %}
     </ul>
   </div>
