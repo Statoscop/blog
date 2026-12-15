@@ -71,7 +71,7 @@
   --radius: 1rem;
   --shadow: 0 1px 2px rgb(23 50 90 / 0.06), 0 8px 24px rgb(23 50 90 / 0.06);
   --shadow-hover: 0 2px 4px rgb(23 50 90 / 0.08), 0 16px 40px rgb(23 50 90 / 0.12);
-  --nav-height: 82px;
+  --nav-height: 96px;
 
   /* Propres au blog */
   --reading: 46rem;      /* largeur de la colonne de texte */
@@ -138,7 +138,7 @@ img { max-width: 100%; height: auto; }
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  padding-block: 0.75rem;
+  padding-block: 1rem;
   font-family: var(--font-body);
   line-height: 1.5;
   background: rgb(248 248 255 / 0.82);
@@ -163,7 +163,7 @@ img { max-width: 100%; height: auto; }
 }
 
 #mainNav .navbar-brand { display: inline-flex; align-items: center; padding-block: 0.25rem; }
-#mainNav .navbar-brand img { height: 1.5rem; width: auto; transition: height 0.3s ease; }
+#mainNav .navbar-brand img { height: 1.75rem; width: auto; transition: height 0.3s ease; }
 
 /* Bouton menu (mobile) : icône « burger » qui devient une croix */
 #mainNav .navbar-toggler {
@@ -201,8 +201,8 @@ img { max-width: 100%; height: auto; }
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.5rem 0.9rem;
-  font-size: 0.95rem;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
   font-weight: 500;
   text-decoration: none;
   color: var(--navy);
@@ -268,10 +268,11 @@ img { max-width: 100%; height: auto; }
 
 /* Grand écran : liens en ligne, menus déroulants en carte flottante */
 @media (min-width: 992px) {
-  #mainNav { padding-block: 1.1rem; }
-  #mainNav.navbar-shrink { padding-block: 0.6rem; }
-  #mainNav .navbar-brand img { height: 2rem; }
-  #mainNav.navbar-shrink .navbar-brand img { height: 1.6rem; }
+  #mainNav { padding-block: 1.5rem; }
+  #mainNav.navbar-shrink { padding-block: 0.85rem; }
+  #mainNav .navbar-brand img { height: 2.4rem; }
+  #mainNav.navbar-shrink .navbar-brand img { height: 1.9rem; }
+  #mainNav .navbar-nav { gap: 0.35rem; }
 
   #mainNav .navbar-toggler { display: none; }
   #mainNav .navbar-collapse { display: block; flex-basis: auto; }
@@ -304,7 +305,7 @@ img { max-width: 100%; height: auto; }
 
 /* Petit écran : panneau déroulé sous la barre, liens en lignes pleine largeur */
 @media (max-width: 991.98px) {
-  :root { --nav-height: 70px; }
+  :root { --nav-height: 78px; }
   #mainNav .navbar-nav { display: grid; gap: 0.15rem; padding-block: 0.75rem 0.5rem; }
   #mainNav .nav-link { padding: 0.7rem 0.9rem; border-radius: 0.75rem; }
   #mainNav .dropdown-toggle::after { margin-left: auto; }
