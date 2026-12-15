@@ -2,62 +2,19 @@
 <html lang="fr">
 
 <head>
-<title>Gestion des packages sur R avec renv</title>    <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="description" content="Le blog statistiques et data science de la coopérative Statoscop" />
-  <meta name="author" content="" />
-
-  <!-- Font Awesome icons (free version)-->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Google fonts-->
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
-
-
-
-  <!-- <title>Le blog de Statoscop - études de cas en R et Python</title> -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestion des packages sur R avec renv</title>
+  <meta name="description" content="Présentation du gestionnaire de packages de R" />
   <link rel="icon" type="image/x-icon" href="https://blog.statoscop.fr/themes/statoscop/static/images/favicon-v1.ico" />
-
-
-  <meta name="HandheldFriendly" content="True" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="origin" />
   <meta name="generator" content="Pelican" />
 <link href="https://blog.statoscop.fr/gestion-des-packages-sur-r-avec-renv.html" rel="canonical" />
-  <!-- Feed -->
-        <link href="https://blog.statoscop.fr/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Le blog Full Atom Feed" />
-          <link href="https://blog.statoscop.fr/feeds/{slug}.atom.xml" type="application/atom+xml" rel="alternate" title="Le blog Categories Atom Feed" />
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://blog.statoscop.fr/themes/statoscop/static/css/styles-v1.css" type="text/css" rel="stylesheet" /> 
-  <link href="https://blog.statoscop.fr/themes/statoscop/static/css/style-blog.css" type="text/css" rel="stylesheet" /> 
-  <!-- Code highlight color scheme -->
-      <link href="https://blog.statoscop.fr/themes/statoscop/static/css/code_blocks/github.css" rel="stylesheet">
+  <!-- Flux -->
+  <link href="https://blog.statoscop.fr/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Le blog Full Atom Feed" />
+  <link href="https://blog.statoscop.fr/feeds/{slug}.atom.xml" type="application/atom+xml" rel="alternate" title="Le blog Categories Atom Feed" />
 
-  <!-- Custom fonts -->
-  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,300' rel='stylesheet' type='text/css' />
-  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css" />
-
-  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-  <!-- [if lt IE 9]>
-    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-  ![endif] -->
-
-
-
-    <meta name="description" content="Présentation du gestionnaire de packages de R">
-
-    <meta name="author" content="Antoine">
-
-    <meta name="tags" content="R">
-    <meta name="tags" content="Rstats">
-    <meta name="tags" content="renv">
-    <meta name="tags" content="packages">
-    <meta name="tags" content="CRAN">
-
+  <meta name="author" content="Antoine">
 
 
 
@@ -99,6 +56,14 @@
   "description": "Présentation du gestionnaire de packages de R"
 }
 </script>
+  <!-- Polices hébergées localement (mêmes fichiers que statoscop.fr) -->
+  <link rel="preload" href="https://blog.statoscop.fr/themes/statoscop/static/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="https://blog.statoscop.fr/themes/statoscop/static/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="https://blog.statoscop.fr/themes/statoscop/static/css/blog.css" rel="stylesheet" />
+  <!-- Couleurs de la coloration syntaxique -->
+  <link href="https://blog.statoscop.fr/themes/statoscop/static/css/code_blocks/github.css" rel="stylesheet" />
+  <script src="https://blog.statoscop.fr/themes/statoscop/static/js/blog.js" defer></script>
+
   <!-- Matomo -->
   <script>
     var _paq = window._paq = window._paq || [];
@@ -114,84 +79,74 @@
     })();
   </script>
   <!-- End Matomo Code -->
-
-  
-
 </head>
-<!-- TODO : Body class -->
-  <body id="page-top">
-    <!-- Navigation-->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-      <div class="container">
 
-        <a class="navbar-brand" href="https://statoscop.fr"><img src="https://blog.statoscop.fr/themes/statoscop/static/images/logo-statoscop-v1.png" alt="Statoscop.logo"></a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+<body>
+    <!-- En-tête : identique à celui de statoscop.fr (voir blog.css, section 4) -->
+    <nav class="navbar" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand" href="https://statoscop.fr"><img src="https://blog.statoscop.fr/themes/statoscop/static/images/logo-statoscop.webp" alt="Statoscop" width="266" height="32"></a>
+        <button class="navbar-toggler" type="button" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Menu">
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-          <ul class="navbar-nav text-uppercase ml-auto">
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger " href="https://statoscop.fr"> Accueil </a>
+        <div class="navbar-collapse" id="navbarResponsive">
+          <ul class="navbar-nav">
+              <li class="nav-item">
+                  <a class="nav-link" href="https://statoscop.fr">Accueil</a>
               </li>
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger " href="https://statoscop.fr/about"> À propos </a>
+              <li class="nav-item">
+                  <a class="nav-link" href="https://statoscop.fr/about">À propos</a>
               </li>
-              <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle font-weight-bold "
-                  id="navbarDropdownMenuLink" aria-haspopup="true" aria-expanded="false"> Prestations </a>
-                  <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+              <li class="nav-item">
+                  <a class="nav-link dropdown-toggle" tabindex="0" aria-haspopup="true">Prestations</a>
+                  <ul class="dropdown-menu">
                       <li><a class="dropdown-item" href="https://statoscop.fr/etudes">Conseils & études statistiques</a></li>
                       <li><a class="dropdown-item" href="https://statoscop.fr/recodages">Migrations de code & Recodages</a></li>
                       <li><a class="dropdown-item" href="https://statoscop.fr/formations">Formations</a></li>
                       <li><a class="dropdown-item" href="https://statoscop.fr/applis">Dashboards & Applications</a></li>
                   </ul>
               </li>
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger " href="https://statoscop.fr/contact">Contact</a>
+              <li class="nav-item">
+                  <a class="nav-link" href="https://statoscop.fr/contact">Contact</a>
               </li>
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger active" href="https://blog.statoscop.fr/">Le blog</a>
+              <li class="nav-item">
+                  <a class="nav-link active" href="https://blog.statoscop.fr/">Le blog</a>
               </li>
-              <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle font-weight-bold" id="navbarLangMenuLink" aria-haspopup="true" aria-expanded="false" title="Français">
+              <li class="nav-item">
+                  <a class="nav-link dropdown-toggle" tabindex="0" aria-haspopup="true" title="Français">
                       <img class="lang-flag" src="https://blog.statoscop.fr/themes/statoscop/static/images/flags/fr.svg" alt="Français">
                   </a>
-                  <ul class="dropdown-menu lang-menu" aria-labelledby="navbarLangMenuLink">
-                      <li><a class="dropdown-item active" href="https://blog.statoscop.fr/" title="Français"><img class="lang-flag" src="https://blog.statoscop.fr/themes/statoscop/static/images/flags/fr.svg" alt="Français"></a></li>
+                  <ul class="dropdown-menu lang-menu">
+                      <li><a class="dropdown-item" href="https://blog.statoscop.fr/" hreflang="fr" lang="fr" title="Français"><img class="lang-flag" src="https://blog.statoscop.fr/themes/statoscop/static/images/flags/fr.svg" alt="Français"></a></li>
                   </ul>
               </li>
           </ul>
-      </div>
+        </div>
       </div>
     </nav>
-    
 
+    <main>
 
-    <!-- Post content -->
-    <main class="content" role="main">
-      
-      <div>
-      </div>
+<header class="article-hero">
+  <div class="container article-hero__inner">
+    <a class="back-link" href="https://blog.statoscop.fr/">← Tous les articles</a>
+    <ul class="chips" aria-label="Catégories">
+<li><a class="chip" href="https://blog.statoscop.fr/category/r.html">R</a></li>    </ul>
+    <h1 class="article-title">Gestion des packages sur R avec renv</h1>
+    <p class="lead">Présentation du gestionnaire de packages de R</p>
+    <p class="post-meta">
+<a href="https://blog.statoscop.fr/author/antoine.html">Antoine</a>      <span aria-hidden="true">·</span>
+      <time datetime="2021-10-07T00:00:00+02:00">7 octobre 2021</time>
+      <span aria-hidden="true">·</span>
+      11 min de lecture
+    </p>
+  </div>
+</header>
 
-      <article class="post">
-        <div class="inner">
-
-
-
-
-            <section class="post-content">
-              <h1 class="post-title">Gestion des packages sur R avec renv</h1>
-                <!-- Le titres et meta infos-->
-                <span class="post-meta">
-                        <a href="https://blog.statoscop.fr/author/antoine.html">Antoine</a>
-                    | <time datetime="jeu. 07 octobre 2021">jeu. 07 octobre 2021</time>
-                </span>
-
-                <!--Table des matieres
--->
-                
-                <div class="toc"><span class="toctitle">Dans cet article</span><ul>
+<div class="article-layout">
+  <article class="post-content" id="post-content">
+    <div class="toc"><span class="toctitle">Dans cet article</span><ul>
 <li><a href="#interet-dun-gestionnaire-de-packages-dans-un-projet-avec-r">Intérêt d'un gestionnaire de packages dans un projet avec R</a><ul>
 <li><a href="#organisation-du-projet">Organisation du projet</a></li>
 <li><a href="#avantages-dun-gestionnaire-de-packages-dans-un-projet-r">Avantages d'un gestionnaire de packages dans un projet R</a><ul>
@@ -303,55 +258,85 @@
 <h1 id="conclusion">Conclusion</h1>
 <p>Vous l'avez compris, <code>renv</code> est un outil très précieux pour s'assurer que d'autres personnes ou vous-même pourront refaire tourner votre code sans difficultés. Il est sans doute nécessaire, mais pas suffisant : certains packages ont des dépendances externes comme javascript, il faut bien sûr veiller à ce que les données soient accessibles et identiques pour tous et que les scripts ne contiennent pas de paramètres spécifiques à un utilisateur. <br>
 En plus des qualités présentées dans l'article, <code>renv</code> vous permettra aussi de vous rendre compte du nombre de packages sur lequel repose votre projet, qui ne se limitent pas qu'aux packages installés mais aussi à leurs dépendances. Cela peut être une bonne occasion d'essayer de les réduire dans la mesure du possible. Récemment, un frisson a parcouru les quelques milliers de développeurs de packages R dépendant du package <code>lubridate</code> quand ils ont reçu un mail du CRAN leur annonçant que ce dernier risquait d'être supprimé et qu'ils devaient ajuster leurs packages en conséquence. Naturellement, au vu de la popularité de <code>lubridate</code>, cela <a href="https://twitter.com/dvaughan32/status/1445459240718458881">n'arrivera finalement pas</a>, mais c'est un rappel utile de la fragilité relative d'un projet avec de trop nombreuses dépendances.</p>
-            </section>
+  </article>
+  <aside class="toc-rail" id="toc-rail" aria-label="Sommaire"></aside>
+</div>
 
-            <section class="post-info">
-                <div class="post-share">
-                    <a class="twitter" href="https://twitter.com/share?text=Gestion des packages sur R avec renv&amp;url=https://blog.statoscop.fr/gestion-des-packages-sur-r-avec-renv.html" onclick="window.open(this.href, 'twitter-share', 'width=550,height=235');return false;">
-                    <i class="ic ic-twitter"></i><span class="hidden">Twitter</span>
-                    </a>
-                    <div class="clear"></div>
-                </div>
+<footer class="article-footer">
+  <div class="container article-footer__inner">
+    <ul class="pills pills--small" aria-label="Tags">
+<li><a class="pill" href="https://blog.statoscop.fr/tag/r.html">#R</a></li><li><a class="pill" href="https://blog.statoscop.fr/tag/rstats.html">#Rstats</a></li><li><a class="pill" href="https://blog.statoscop.fr/tag/renv.html">#renv</a></li><li><a class="pill" href="https://blog.statoscop.fr/tag/packages.html">#packages</a></li><li><a class="pill" href="https://blog.statoscop.fr/tag/cran.html">#CRAN</a></li>    </ul>
 
-                <aside class="post-tags">
-<a href="https://blog.statoscop.fr/tag/r.html">R</a><a href="https://blog.statoscop.fr/tag/rstats.html">Rstats</a><a href="https://blog.statoscop.fr/tag/renv.html">renv</a><a href="https://blog.statoscop.fr/tag/packages.html">packages</a><a href="https://blog.statoscop.fr/tag/cran.html">CRAN</a>                </aside>
+    <div class="share">
+      <span class="filters__label">Partager</span>
+      <a class="icon-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//blog.statoscop.fr/gestion-des-packages-sur-r-avec-renv.html" target="_blank" rel="noopener" aria-label="Partager sur LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z"/></svg></a>
+      <button class="btn btn--secondary btn--small" type="button" data-copy-url>Copier le lien</button>
+    </div>
 
-                <div class="clear"></div>
+    <nav class="post-nav" aria-label="Autres articles">
+      <a class="post-nav__link" href="https://blog.statoscop.fr/timeseries-3.html" rel="prev">
+        <span class="eyebrow">← Article plus ancien</span>
+        <span class="post-nav__title">Les séries temporelles avec Python (3/4) - Éléments théoriques et exemples</span>
+      </a>
+      <a class="post-nav__link post-nav__link--next" href="https://blog.statoscop.fr/le-dilemme-biais-variance-dans-la-modelisation-de-donnees.html" rel="next">
+        <span class="eyebrow">Article plus récent →</span>
+        <span class="post-nav__title">Le dilemme biais variance dans la modélisation de données</span>
+      </a>
+    </nav>
+  </div>
+</footer>
 
-
-                </section>
-
-
-                <aside class="post-nav">
-                    <div class="clear"></div>
-                </aside>
-
+      <!-- Bandeau d'appel à l'action, comme sur statoscop.fr -->
+      <section class="section section--cta">
+        <div class="container">
+          <div class="cta">
+            <h2>Un projet, une question ?</h2>
+            <p>Nous c'est Antoine et Louis, une coopérative de statisticiens et data scientists. Nous sommes à votre disposition pour échanger sur vos idées et projets !</p>
+            <div class="btn-row">
+              <a href="https://statoscop.fr/contact" class="btn btn--light">Nous contacter</a>
+              <a href="https://statoscop.fr/#besoins" class="btn btn--ghost-light">Nos services</a>
             </div>
-        </article>
+          </div>
+        </div>
+      </section>
     </main>
-    
-        <!-- Footer-->
-        <footer class="footer py-4">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-4 text-lg-left"> © Statoscop<br> 3 rue Jacques Roudil 31300 Toulouse</div>
-                    <div class="col-lg-4 my-3 my-lg-0">
-                        <a class="btn btn-dark btn-social mx-2" href="https://fr.linkedin.com/company/statoscop" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                    </div>
-                    <div class="col-lg-4 text-lg-left"> 
-                        Blog publié avec <a class="js-scroll-trigger text-info" href="https://docs.getpelican.com/en/latest/"  target="_blank">Pelican</a> et
-                        déployé sur <a class="js-scroll-trigger text-info" href="https://pages.github.com/"  target="_blank">Github Pages</a>.
-                    </div>
-                </div>
-            </div>
-        </footer>
 
-    <!-- Bootstrap core JS-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
-    <!-- Third party plugin JS-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
-    <script type="text/javascript" src="https://blog.statoscop.fr/themes/statoscop/static/js/script.js"></script>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <img src="https://blog.statoscop.fr/themes/statoscop/static/images/logo-statoscop.webp" alt="Statoscop" width="233" height="28" loading="lazy">
+            <p>Statisticiens freelance à Toulouse et Bayonne organisés en coopérative pour vous accompagner dans l'analyse de vos données</p>
+            <a class="icon-link" href="https://fr.linkedin.com/company/statoscop" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z"/></svg></a>
+          </div>
+          <div>
+            <p class="footer__title">Prestations</p>
+            <ul>
+              <li><a href="https://statoscop.fr/etudes">Conseils & études statistiques</a></li>
+              <li><a href="https://statoscop.fr/recodages">Migrations de code & Recodages</a></li>
+              <li><a href="https://statoscop.fr/formations">Formations</a></li>
+              <li><a href="https://statoscop.fr/applis">Dashboards & Applications</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer__title">Statoscop</p>
+            <ul>
+              <li><a href="https://statoscop.fr/about">À propos</a></li>
+              <li><a href="https://statoscop.fr/contact">Contact</a></li>
+              <li><a href="https://blog.statoscop.fr/">Le blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer__title">Nous trouver</p>
+            <p>63 bis boulevard Richard Wagner<br>31300 Toulouse</p>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          © Statoscop · Blog publié avec <a href="https://docs.getpelican.com/" target="_blank" rel="noopener">Pelican</a>
+          et déployé sur <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>.
+        </div>
+      </div>
+    </footer>
 
-  </body>
+</body>
 </html>

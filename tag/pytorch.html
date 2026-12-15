@@ -2,48 +2,25 @@
 <html lang="fr">
 
 <head>
-Le blog - Tag PyTorch  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="description" content="Le blog statistiques et data science de la coopérative Statoscop" />
-  <meta name="author" content="" />
-
-  <!-- Font Awesome icons (free version)-->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Google fonts-->
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
-
-
-
-  <!-- <title>Le blog de Statoscop - études de cas en R et Python</title> -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tag PyTorch - Le blog de Statoscop</title>
+  <meta name="description" content="Le blog statistiques et data science de la coopérative Statoscop : études de cas en R et Python." />
   <link rel="icon" type="image/x-icon" href="https://blog.statoscop.fr/themes/statoscop/static/images/favicon-v1.ico" />
-
-
-  <meta name="HandheldFriendly" content="True" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="origin" />
   <meta name="generator" content="Pelican" />
-<link href="https://blog.statoscop.fr/" rel="canonical" />
-  <!-- Feed -->
-        <link href="https://blog.statoscop.fr/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Le blog Full Atom Feed" />
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://blog.statoscop.fr/themes/statoscop/static/css/styles-v1.css" type="text/css" rel="stylesheet" /> 
-  <link href="https://blog.statoscop.fr/themes/statoscop/static/css/style-blog.css" type="text/css" rel="stylesheet" /> 
-  <!-- Code highlight color scheme -->
-      <link href="https://blog.statoscop.fr/themes/statoscop/static/css/code_blocks/github.css" rel="stylesheet">
+<link href="https://blog.statoscop.fr/tag/pytorch.html" rel="canonical" />
+  <!-- Flux -->
+  <link href="https://blog.statoscop.fr/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Le blog Full Atom Feed" />
 
-  <!-- Custom fonts -->
-  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,300' rel='stylesheet' type='text/css' />
-  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css" />
 
-  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-  <!-- [if lt IE 9]>
-    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-  ![endif] -->
+  <!-- Polices hébergées localement (mêmes fichiers que statoscop.fr) -->
+  <link rel="preload" href="https://blog.statoscop.fr/themes/statoscop/static/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="https://blog.statoscop.fr/themes/statoscop/static/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="https://blog.statoscop.fr/themes/statoscop/static/css/blog.css" rel="stylesheet" />
+  <!-- Couleurs de la coloration syntaxique -->
+  <link href="https://blog.statoscop.fr/themes/statoscop/static/css/code_blocks/github.css" rel="stylesheet" />
+  <script src="https://blog.statoscop.fr/themes/statoscop/static/js/blog.js" defer></script>
 
   <!-- Matomo -->
   <script>
@@ -60,140 +37,159 @@ Le blog - Tag PyTorch  <meta charset="utf-8" />
     })();
   </script>
   <!-- End Matomo Code -->
-
-  
-
 </head>
-<!-- TODO : Body class -->
-  <body id="page-top">
-    <!-- Navigation-->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-      <div class="container">
 
-        <a class="navbar-brand" href="https://statoscop.fr"><img src="https://blog.statoscop.fr/themes/statoscop/static/images/logo-statoscop-v1.png" alt="Statoscop.logo"></a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+<body>
+    <!-- En-tête : identique à celui de statoscop.fr (voir blog.css, section 4) -->
+    <nav class="navbar" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand" href="https://statoscop.fr"><img src="https://blog.statoscop.fr/themes/statoscop/static/images/logo-statoscop.webp" alt="Statoscop" width="266" height="32"></a>
+        <button class="navbar-toggler" type="button" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Menu">
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-          <ul class="navbar-nav text-uppercase ml-auto">
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger " href="https://statoscop.fr"> Accueil </a>
+        <div class="navbar-collapse" id="navbarResponsive">
+          <ul class="navbar-nav">
+              <li class="nav-item">
+                  <a class="nav-link" href="https://statoscop.fr">Accueil</a>
               </li>
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger " href="https://statoscop.fr/about"> À propos </a>
+              <li class="nav-item">
+                  <a class="nav-link" href="https://statoscop.fr/about">À propos</a>
               </li>
-              <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle font-weight-bold "
-                  id="navbarDropdownMenuLink" aria-haspopup="true" aria-expanded="false"> Prestations </a>
-                  <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+              <li class="nav-item">
+                  <a class="nav-link dropdown-toggle" tabindex="0" aria-haspopup="true">Prestations</a>
+                  <ul class="dropdown-menu">
                       <li><a class="dropdown-item" href="https://statoscop.fr/etudes">Conseils & études statistiques</a></li>
                       <li><a class="dropdown-item" href="https://statoscop.fr/recodages">Migrations de code & Recodages</a></li>
                       <li><a class="dropdown-item" href="https://statoscop.fr/formations">Formations</a></li>
                       <li><a class="dropdown-item" href="https://statoscop.fr/applis">Dashboards & Applications</a></li>
                   </ul>
               </li>
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger " href="https://statoscop.fr/contact">Contact</a>
+              <li class="nav-item">
+                  <a class="nav-link" href="https://statoscop.fr/contact">Contact</a>
               </li>
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger " href="https://blog.statoscop.fr/">Le blog</a>
+              <li class="nav-item">
+                  <a class="nav-link active" href="https://blog.statoscop.fr/">Le blog</a>
               </li>
-              <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle font-weight-bold" id="navbarLangMenuLink" aria-haspopup="true" aria-expanded="false" title="Français">
+              <li class="nav-item">
+                  <a class="nav-link dropdown-toggle" tabindex="0" aria-haspopup="true" title="Français">
                       <img class="lang-flag" src="https://blog.statoscop.fr/themes/statoscop/static/images/flags/fr.svg" alt="Français">
                   </a>
-                  <ul class="dropdown-menu lang-menu" aria-labelledby="navbarLangMenuLink">
-                      <li><a class="dropdown-item active" href="https://blog.statoscop.fr/" title="Français"><img class="lang-flag" src="https://blog.statoscop.fr/themes/statoscop/static/images/flags/fr.svg" alt="Français"></a></li>
+                  <ul class="dropdown-menu lang-menu">
+                      <li><a class="dropdown-item" href="https://blog.statoscop.fr/" hreflang="fr" lang="fr" title="Français"><img class="lang-flag" src="https://blog.statoscop.fr/themes/statoscop/static/images/flags/fr.svg" alt="Français"></a></li>
                   </ul>
               </li>
           </ul>
-      </div>
+        </div>
       </div>
     </nav>
-    
-    <!-- Page Header -->
-    <!-- Set your background image for this header on the line below. -->
-    <header id="blog-header" >
-      <div class="inner">
-        <nav id="navigation">
-            <span id="home-button" class="nav-button">
-                <a class="home-button" href="https://blog.statoscop.fr/" title="Home"><i class="ic ic-arrow-left"></i> Retour à l'accueil du blog</a>
-            </span>
-          <span id="menu-button" class="nav-button">
-            <!-- <a class="menu-button"><i class="ic ic-menu"></i> Menu</a> -->
-          </span>
-        </nav>
-        <h1 class="post-title">Tag PyTorch</h1>
-        <span class="blog-description">Nombre d'articles : 1</span>
-      </div>
-    </header>
 
-<div id="index" class="container">
-  <main class="content" role="main">
-    <div class="extra-pagination">
-<nav class="pagination" role="pagination">
-  <div class="inner">
-    <span class="pagination-info">Page 1 / 1</span>
-    <div class="clear"></div>
+    <main>
+<section class="hero hero--blog">
+  <div class="container">
+    <span class="eyebrow">Tag</span>
+    <h1>PyTorch</h1>
+<p class="lead">1 article</p>  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container blog-layout">
+    <aside class="blog-sidebar">
+<nav class="side-nav" aria-label="Parcourir le blog">
+  <a class="side-nav__back" href="https://blog.statoscop.fr/">← Retour à l'accueil du blog</a>
+  <div class="side-nav__group">
+    <h2 class="side-nav__title">Catégories</h2>
+    <ul class="side-nav__list">
+      <li><a class="side-nav__link" href="https://blog.statoscop.fr/category/dataviz.html">DataViz <span>3</span></a></li>
+      <li><a class="side-nav__link" href="https://blog.statoscop.fr/category/deep-learning.html">Deep Learning <span>3</span></a></li>
+      <li><a class="side-nav__link" href="https://blog.statoscop.fr/category/dev.html">Dev <span>1</span></a></li>
+      <li><a class="side-nav__link" href="https://blog.statoscop.fr/category/python.html">Python <span>9</span></a></li>
+      <li><a class="side-nav__link" href="https://blog.statoscop.fr/category/r.html">R <span>15</span></a></li>
+      <li><a class="side-nav__link" href="https://blog.statoscop.fr/category/series-temporelles.html">Séries Temporelles <span>4</span></a></li>
+      <li><a class="side-nav__link" href="https://blog.statoscop.fr/category/stats-ml.html">Stats & ML <span>8</span></a></li>
+    </ul>
   </div>
-</nav>
+  <div class="side-nav__group side-nav__group--secondary">
+    <h2 class="side-nav__title">Auteurs</h2>
+    <ul class="side-nav__list">
+      <li><a class="side-nav__link" href="https://blog.statoscop.fr/author/antoine.html">Antoine <span>21</span></a></li>
+      <li><a class="side-nav__link" href="https://blog.statoscop.fr/author/louis.html">Louis <span>6</span></a></li>
+    </ul>
+  </div>
+</nav>    </aside>
+    <div class="blog-main">
+      <div class="post-grid">
+<article class="post-card">
+  <div class="post-card__media">
+    <img src="https://blog.statoscop.fr/images/cover_14.jpg" alt="" loading="lazy">
+  </div>
+  <div class="post-card__body">
+    <ul class="chips" aria-label="Catégories">
+<li><a class="chip" href="https://blog.statoscop.fr/category/python.html">Python</a></li><li><a class="chip" href="https://blog.statoscop.fr/category/deep-learning.html">Deep Learning</a></li>    </ul>
+    <h2 class="post-card__title"><a href="https://blog.statoscop.fr/yolov7-gradient.html" rel="bookmark">Entraînement de Yolo V7 sur des données personnelles</a></h2>
+    <p class="post-card__excerpt">Entraînement de Yolo V7 sur des données personnelles et sans GPU hardware</p>
+    <p class="post-meta">
+<a href="https://blog.statoscop.fr/author/louis.html">Louis</a>      <span aria-hidden="true">·</span>
+      <time datetime="2023-01-09T00:00:00+01:00">9 janvier 2023</time>
+      <span aria-hidden="true">·</span>
+      20 min de lecture
+    </p>
+  </div>
+</article>      </div>
     </div>
-
-        <article class="post">
-        <div class="inner">
-            <header class="post-header">
-                <h2 class="post-title"><a href="https://blog.statoscop.fr/yolov7-gradient.html" rel="bookmark" title="Permalink to Entraînement de Yolo V7 sur des données personnelles">Entraînement de Yolo V7 sur des données personnelles</a>
-                </h2>
-                <span class="post-meta">
-                        <a href="https://blog.statoscop.fr/author/louis.html">Louis</a>
-                     | <time datetime="lun. 09 janvier 2023">lun. 09 janvier 2023</time>
-                </span>
-                <div class="clear"></div>
-            </header>
-                <section class="post-excerpt">
-                    <p>
-                        Entraînement de Yolo V7 sur des données personnelles et sans GPU hardware
-           
-                    <img src="https://blog.statoscop.fr/images/cover_14.jpg" alt="" style="width:50%">
- 
-                    </p>
-                </section>
-
-            </div>
-        </article>
-
-<nav class="pagination" role="pagination">
-  <div class="inner">
-    <span class="pagination-info">Page 1 / 1</span>
-    <div class="clear"></div>
   </div>
-</nav>
-  </main>
-</div>
-    
-        <!-- Footer-->
-        <footer class="footer py-4">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-4 text-lg-left"> © Statoscop<br> 3 rue Jacques Roudil 31300 Toulouse</div>
-                    <div class="col-lg-4 my-3 my-lg-0">
-                        <a class="btn btn-dark btn-social mx-2" href="https://fr.linkedin.com/company/statoscop" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                    </div>
-                    <div class="col-lg-4 text-lg-left"> 
-                        Blog publié avec <a class="js-scroll-trigger text-info" href="https://docs.getpelican.com/en/latest/"  target="_blank">Pelican</a> et
-                        déployé sur <a class="js-scroll-trigger text-info" href="https://pages.github.com/"  target="_blank">Github Pages</a>.
-                    </div>
-                </div>
+</section>
+      <!-- Bandeau d'appel à l'action, comme sur statoscop.fr -->
+      <section class="section section--cta">
+        <div class="container">
+          <div class="cta">
+            <h2>Un projet, une question ?</h2>
+            <p>Nous c'est Antoine et Louis, une coopérative de statisticiens et data scientists. Nous sommes à votre disposition pour échanger sur vos idées et projets !</p>
+            <div class="btn-row">
+              <a href="https://statoscop.fr/contact" class="btn btn--light">Nous contacter</a>
+              <a href="https://statoscop.fr/#besoins" class="btn btn--ghost-light">Nos services</a>
             </div>
-        </footer>
+          </div>
+        </div>
+      </section>
+    </main>
 
-    <!-- Bootstrap core JS-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
-    <!-- Third party plugin JS-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
-    <script type="text/javascript" src="https://blog.statoscop.fr/themes/statoscop/static/js/script.js"></script>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <img src="https://blog.statoscop.fr/themes/statoscop/static/images/logo-statoscop.webp" alt="Statoscop" width="233" height="28" loading="lazy">
+            <p>Statisticiens freelance à Toulouse et Bayonne organisés en coopérative pour vous accompagner dans l'analyse de vos données</p>
+            <a class="icon-link" href="https://fr.linkedin.com/company/statoscop" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z"/></svg></a>
+          </div>
+          <div>
+            <p class="footer__title">Prestations</p>
+            <ul>
+              <li><a href="https://statoscop.fr/etudes">Conseils & études statistiques</a></li>
+              <li><a href="https://statoscop.fr/recodages">Migrations de code & Recodages</a></li>
+              <li><a href="https://statoscop.fr/formations">Formations</a></li>
+              <li><a href="https://statoscop.fr/applis">Dashboards & Applications</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer__title">Statoscop</p>
+            <ul>
+              <li><a href="https://statoscop.fr/about">À propos</a></li>
+              <li><a href="https://statoscop.fr/contact">Contact</a></li>
+              <li><a href="https://blog.statoscop.fr/">Le blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer__title">Nous trouver</p>
+            <p>63 bis boulevard Richard Wagner<br>31300 Toulouse</p>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          © Statoscop · Blog publié avec <a href="https://docs.getpelican.com/" target="_blank" rel="noopener">Pelican</a>
+          et déployé sur <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>.
+        </div>
+      </div>
+    </footer>
 
-  </body>
+</body>
 </html>

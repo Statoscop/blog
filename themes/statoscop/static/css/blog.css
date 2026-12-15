@@ -1,0 +1,1003 @@
+/* ==========================================================================
+   Statoscop — feuille de style du blog
+   Reprend les variables, l'en-tête, les boutons et le pied de page de
+   statoscop.fr (website/static/css/style.css) pour que le blog paraisse
+   faire partie du site.
+   Sommaire :
+     1. Polices
+     2. Variables
+     3. Base
+     4. En-tête (#mainNav) — copie de la section 5 du site, ne pas modifier seul
+     5. Mise en page et haut de page
+     6. Boutons, pastilles, étiquettes
+     7. Filtres (catégories, auteurs)
+     8. Cartes d'articles et pagination
+     9. Article : en-tête et colonnes
+    10. Article : texte
+    11. Blocs de code
+    12. Tableaux
+    13. Table des matières flottante
+    14. Encart « Statoscop » dans les articles
+    15. Bas d'article (tags, partage, navigation)
+    16. Archives
+    17. Bandeau d'appel à l'action
+    18. Pied de page
+    19. Animations
+   ========================================================================== */
+
+
+/* 1. Polices (hébergées localement, licence SIL Open Font) ------------------ */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/space-grotesk-latin-wght.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+
+/* 2. Variables (identiques au site) ------------------------------------------ */
+
+:root {
+  --green: #009875;
+  --green-dark: #007a5e;
+  --green-darker: #00634c;
+  --blue: #346bb3;
+  --blue-dark: #24508a;
+  --navy: #17325a;
+
+  --ghost: #f8f8ff;
+  --green-pale: #e7f5f1;
+  --blue-pale: #edf2fa;
+
+  --ink: #1e2a3b;
+  --muted: #556173;
+  --line: #e2e7ef;
+
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: "Space Grotesk", var(--font-body);
+  --font-nav: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-code: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --container: 1140px;
+  --gutter: 1.25rem;
+  --radius: 1rem;
+  --shadow: 0 1px 2px rgb(23 50 90 / 0.06), 0 8px 24px rgb(23 50 90 / 0.06);
+  --shadow-hover: 0 2px 4px rgb(23 50 90 / 0.08), 0 16px 40px rgb(23 50 90 / 0.12);
+  --nav-height: 94px;
+
+  /* Propres au blog */
+  --reading: 46rem;      /* largeur de la colonne de texte */
+  --code-bg: #f6f8fb;
+}
+
+
+/* 3. Base ------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding-top: var(--nav-height);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.3rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem); letter-spacing: -0.015em; }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0 0 1rem; }
+
+strong { font-weight: 600; color: var(--blue-dark); }
+
+a { color: var(--blue); text-underline-offset: 0.2em; }
+a:hover { color: var(--green); }
+
+img { max-width: 100%; height: auto; }
+
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+::selection { color: #fff; background: var(--blue); }
+
+.lead { font-size: 1.2rem; color: var(--muted); }
+
+
+/* 4. En-tête -----------------------------------------------------------------
+   Copie de la section 5 de website/static/css/style.css :
+   les deux doivent rester identiques. */
+
+#mainNav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  padding: 1rem;
+  font-family: var(--font-nav);
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--ghost);
+  view-transition-name: header;
+}
+
+#mainNav .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 540px;
+  padding-inline: 0;
+}
+@media (min-width: 768px) { #mainNav .container { max-width: 720px; } }
+@media (min-width: 992px) { #mainNav .container { max-width: 960px; padding-inline: 12px; } }
+@media (min-width: 1200px) { #mainNav .container { max-width: 1140px; } }
+
+#mainNav .navbar-brand { display: inline-block; padding-block: 0.3125rem; font-size: 1.25rem; }
+#mainNav .navbar-brand img { height: 1.5rem; width: auto; vertical-align: middle; }
+
+#mainNav .navbar-toggler {
+  display: inline-flex;
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--green);
+  cursor: pointer;
+}
+#mainNav .navbar-toggler-icon {
+  width: 1.5em;
+  height: 1.5em;
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,.9)' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") center / 100% no-repeat;
+}
+
+#mainNav .navbar-collapse { display: none; flex-basis: 100%; }
+#mainNav.is-open .navbar-collapse { display: block; }
+
+#mainNav .navbar-nav { margin: 0; padding: 0; list-style: none; }
+#mainNav .nav-item { position: relative; }
+
+#mainNav .nav-link {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.0625em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--blue);
+  cursor: pointer;
+}
+#mainNav .nav-link.active,
+#mainNav .nav-link:hover { color: var(--green); }
+
+#mainNav .dropdown-toggle::after {
+  content: "";
+  display: inline-block;
+  margin-left: 0.44em;
+  vertical-align: 0.255em;
+  border-top: 0.3em solid;
+  border-inline: 0.3em solid transparent;
+}
+
+#mainNav .dropdown-menu {
+  margin: 0;
+  padding: 0.5rem 0;
+  min-width: 10rem;
+  list-style: none;
+  font-size: 1rem;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 0.15);
+  border-radius: 0.25rem;
+}
+#mainNav .dropdown-item {
+  display: block;
+  padding: 0.25rem 1.5rem;
+  color: #212529;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#mainNav .dropdown-item:hover { background: #f8f9fa; color: #16181b; }
+#mainNav .lang-menu { min-width: 0; }
+#mainNav .lang-menu .dropdown-item { text-align: center; }
+
+.lang-flag {
+  max-width: none;
+  width: 1.5rem;
+  height: 1.125rem;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15);
+  vertical-align: middle;
+}
+
+@media (min-width: 992px) {
+  #mainNav {
+    padding-block: 1.5rem;
+    transition: padding 0.3s ease-in-out;
+  }
+  #mainNav .navbar-brand { font-size: 1.5rem; }
+  #mainNav .navbar-brand img { height: 2rem; transition: height 0.3s ease-in-out; }
+  #mainNav.navbar-shrink { padding-block: 1rem; }
+  #mainNav.navbar-shrink .navbar-brand img { height: 1.5rem; }
+
+  #mainNav .navbar-toggler { display: none; }
+  #mainNav .navbar-collapse { display: block; flex-basis: auto; }
+  #mainNav .navbar-nav { display: flex; gap: 1rem; }
+  #mainNav .nav-link { padding-inline: 0.5rem; }
+
+  #mainNav .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }
+  #mainNav .nav-item:hover > .dropdown-menu,
+  #mainNav .nav-item:focus-within > .dropdown-menu { display: block; }
+}
+
+@media (max-width: 991.98px) {
+  :root { --nav-height: 74px; }
+  #mainNav .navbar-nav { padding-top: 0.5rem; }
+  #mainNav .dropdown-menu { border: 0; background: transparent; }
+  #mainNav .lang-menu { display: flex; padding-top: 0; }
+  #mainNav .lang-menu .dropdown-item { padding-inline: 0.75rem 0; }
+}
+
+
+/* 5. Mise en page et haut de page -------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.section--tight { padding-block: clamp(2.5rem, 5vw, 3.5rem) clamp(3rem, 6vw, 4.5rem); }
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+}
+
+/* Fond dégradé léger, comme le haut des pages du site */
+.hero,
+.article-hero {
+  background:
+    radial-gradient(40rem 28rem at 95% 10%, var(--green-pale), transparent 70%),
+    radial-gradient(36rem 26rem at 0% 100%, var(--blue-pale), transparent 70%);
+}
+
+.hero--blog { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2.5rem; }
+.hero--blog h1 { max-width: 52rem; }
+.hero--blog .lead { max-width: 44rem; }
+
+
+/* 6. Boutons, pastilles, étiquettes ------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  font: 600 1rem/1.2 var(--font-body);
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--small { padding: 0.45rem 1rem; font-size: 0.9rem; }
+
+.btn--primary { color: #fff; background: var(--green-dark); }
+.btn--primary:hover { color: #fff; background: var(--green-darker); }
+
+.btn--secondary { color: var(--blue); border-color: currentColor; background: transparent; }
+.btn--secondary:hover { color: #fff; background: var(--blue); border-color: var(--blue); }
+
+.btn--light { color: var(--navy); background: #fff; }
+.btn--light:hover { color: var(--navy); background: var(--green-pale); }
+
+.btn--ghost-light { color: #fff; border-color: rgb(255 255 255 / 0.6); }
+.btn--ghost-light:hover { color: var(--navy); background: #fff; border-color: #fff; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* Pastilles : filtres, tags */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  color: var(--blue-dark);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.pill:hover { color: var(--green-dark); border-color: var(--green); }
+.pill span { font-size: 0.8em; font-weight: 600; color: var(--muted); }
+.pill.is-active { color: #fff; background: var(--green-dark); border-color: var(--green-dark); }
+.pill.is-active span { color: rgb(255 255 255 / 0.8); }
+
+.pills--small .pill { padding: 0.3rem 0.8rem; font-size: 0.875rem; }
+
+/* Étiquettes de catégorie sur les cartes et en haut des articles */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  position: relative;
+  z-index: 1;   /* au-dessus du lien qui couvre toute la carte */
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--green-dark);
+  background: var(--green-pale);
+  border-radius: 999px;
+}
+.chip:hover { color: #fff; background: var(--green-dark); }
+.chips li:nth-child(even) .chip { color: var(--blue-dark); background: var(--blue-pale); }
+.chips li:nth-child(even) .chip:hover { color: #fff; background: var(--blue); }
+
+/* Icône ronde (LinkedIn) */
+.icon-link {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #fff;
+  background: var(--blue);
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+.icon-link:hover { color: #fff; background: var(--green); }
+.icon-link svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+
+
+/* 7. Navigation latérale (catégories, auteurs) ------------------------------ */
+
+/* Libellé en petites capitales, réutilisé par le bloc de partage */
+.filters__label,
+.side-nav__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.blog-layout {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 992px) {
+  .blog-layout { grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; }
+  .blog-sidebar {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+  }
+}
+
+.side-nav { display: grid; gap: 1.75rem; }
+.side-nav__group { display: grid; gap: 0.6rem; }
+
+.side-nav__back {
+  justify-self: start;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--green-dark);
+}
+.side-nav__back:hover { color: var(--green-darker); }
+
+/* Petit écran : pastilles qui passent à la ligne au-dessus des cartes */
+.side-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.side-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  color: var(--blue-dark);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.side-nav__link span { font-size: 0.8em; font-weight: 600; color: var(--muted); }
+.side-nav__link:hover { color: var(--green-dark); border-color: var(--green); }
+.side-nav__link.is-active { color: #fff; background: var(--green-dark); border-color: var(--green-dark); }
+.side-nav__link.is-active span { color: rgb(255 255 255 / 0.8); }
+.side-nav__group--secondary .side-nav__link { padding: 0.3rem 0.8rem; font-size: 0.875rem; }
+
+/* Grand écran : liste verticale, compteur aligné à droite */
+@media (min-width: 992px) {
+  .side-nav__list { flex-direction: column; flex-wrap: nowrap; gap: 0.15rem; margin-inline: -0.75rem; }
+  .side-nav__link,
+  .side-nav__group--secondary .side-nav__link {
+    display: flex;
+    padding: 0.45rem 0.75rem;
+    border-color: transparent;
+    border-radius: 0.6rem;
+    background: transparent;
+  }
+  .side-nav__group--secondary .side-nav__link { font-size: 0.9rem; color: var(--muted); }
+  .side-nav__link:hover { background: var(--green-pale); border-color: transparent; }
+  .side-nav .side-nav__link.is-active { color: #fff; background: var(--green-dark); }
+  .side-nav__group + .side-nav__group { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+}
+
+
+/* 8. Cartes d'articles et pagination ----------------------------------------- */
+
+.post-grid {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+}
+.post-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+.post-card:focus-within { border-color: var(--green); }
+
+/* Couverture dans un cadre coloré, comme les cartes du site */
+.post-card__media {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  background: var(--blue-pale);
+  border-bottom: 1px solid var(--line);
+}
+.post-card:nth-child(4n+2) .post-card__media,
+.post-card:nth-child(4n+3) .post-card__media { background: var(--green-pale); }
+.post-card__media img {
+  position: absolute;
+  inset: 1.25rem;
+  width: calc(100% - 2.5rem);
+  height: calc(100% - 2.5rem);
+  object-fit: contain;
+  transition: transform 0.4s;
+}
+.post-card:hover .post-card__media img { transform: scale(1.03); }
+
+.post-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem 1.75rem 1.6rem;
+}
+
+.post-card__title { margin: 0 0 0.75rem; font-size: 1.3rem; line-height: 1.3; }
+.post-card__title a { color: var(--navy); text-decoration: none; }
+.post-card__title a:hover { color: var(--blue); }
+/* Toute la carte est cliquable */
+.post-card__title a::after { content: ""; position: absolute; inset: 0; }
+
+.post-card__excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+.post-meta {
+  margin: auto 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.post-meta a { position: relative; z-index: 1; font-weight: 600; color: var(--blue-dark); text-decoration: none; }
+.post-meta a:hover { color: var(--green); }
+.post-meta span[aria-hidden] { margin-inline: 0.3rem; opacity: 0.6; }
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.pagination__info { font-size: 0.95rem; color: var(--muted); }
+
+
+/* 9. Article : en-tête et colonnes ------------------------------------------- */
+
+.article-hero { padding-block: clamp(2rem, 5vw, 3.5rem) 2.5rem; }
+.article-hero__inner { max-width: calc(var(--reading) + 2 * var(--gutter)); }
+.article-hero .lead { margin-bottom: 1.25rem; }
+.article-hero .post-meta { margin: 0; font-size: 0.95rem; }
+
+.article-title { font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem); }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--green-dark);
+}
+.back-link:hover { color: var(--green-darker); }
+
+/* Texte centré ; la table des matières occupe la marge de droite sur grand écran */
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--reading));
+  justify-content: center;
+  gap: 0 3rem;
+  padding: 2.5rem var(--gutter) 1rem;
+}
+.toc-rail:empty { display: none; }
+.toc-rail { order: -1; }   /* petits écrans : sommaire au-dessus du texte */
+
+@media (min-width: 1280px) {
+  .article-layout { grid-template-columns: 1fr minmax(0, var(--reading)) 1fr; }
+  .post-content { grid-column: 2; grid-row: 1; }
+  .toc-rail { grid-column: 3; grid-row: 1; order: 0; }
+}
+
+
+/* 10. Article : texte -------------------------------------------------------- */
+
+.post-content { min-width: 0; }
+.post-content > :first-child { margin-top: 0; }
+
+.post-content p,
+.post-content ul,
+.post-content ol { margin: 0 0 1.25rem; }
+.post-content li { margin-bottom: 0.35rem; }
+.post-content li > ul,
+.post-content li > ol { margin: 0.35rem 0 0; }
+
+/* Les articles utilisent # (h1) pour leurs grandes parties */
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4 { margin: 2.75rem 0 1rem; text-wrap: balance; }
+.post-content h1 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); letter-spacing: -0.015em; }
+.post-content h2 { font-size: 1.45rem; letter-spacing: -0.01em; }
+.post-content h3 { font-size: 1.2rem; }
+.post-content h4 { font-size: 1.05rem; color: var(--blue-dark); }
+.post-content h1 + h2,
+.post-content h2 + h3 { margin-top: 1.25rem; }
+
+.post-content a { text-decoration-thickness: 1px; }
+.post-content a:hover { text-decoration-thickness: 2px; }
+
+.post-content img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 2rem auto;
+  border-radius: 0.5rem;
+}
+.post-content iframe { max-width: 100%; border: 0; border-radius: 0.5rem; }
+
+.post-content hr { margin: 3rem 0; border: 0; border-top: 1px solid var(--line); }
+
+.post-content blockquote {
+  margin: 2rem 0;
+  padding: 1.1rem 1.4rem;
+  color: var(--ink);
+  background: var(--blue-pale);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+.post-content blockquote p:last-child { margin-bottom: 0; }
+
+/* Formules MathJax trop larges : défilement plutôt que débordement */
+.post-content mjx-container[display="true"],
+.post-content .MathJax_Display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+
+
+/* 11. Blocs de code -----------------------------------------------------------
+   Les couleurs des mots viennent de code_blocks/github.css. */
+
+.post-content code {
+  font-family: var(--font-code);
+  font-size: 0.875em;
+}
+
+/* Code dans le texte */
+.post-content :not(pre) > code {
+  padding: 0.12em 0.4em;
+  color: var(--navy);
+  background: var(--blue-pale);
+  border-radius: 0.35rem;
+  overflow-wrap: break-word;
+}
+
+.post-content .highlight {
+  position: relative;
+  margin: 1.5rem 0 1.75rem;
+}
+
+.post-content pre {
+  margin: 1.5rem 0 1.75rem;
+  max-height: 32em;
+  overflow: auto;
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre;
+  word-wrap: normal;
+  tab-size: 4;
+  color: var(--ink);
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  border-radius: 0.6rem;
+}
+.post-content .highlight pre { margin: 0; }
+.post-content pre code { font-size: inherit; white-space: inherit; }
+
+/* Bouton « Copier » (ajouté par blog.js) */
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  font: 600 0.75rem/1.4 var(--font-body);
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s, border-color 0.2s;
+}
+.highlight:hover .copy-btn,
+.copy-btn:focus-visible,
+.copy-btn.is-done { opacity: 1; }
+.copy-btn:hover { color: var(--green-dark); border-color: var(--green); }
+.copy-btn.is-done { color: var(--green-dark); border-color: var(--green); }
+@media (hover: none) { .copy-btn { opacity: 1; } }
+
+
+/* 12. Tableaux ----------------------------------------------------------------
+   Les grands tableaux défilent horizontalement dans la colonne de texte. */
+
+.post-content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 2rem auto;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  white-space: nowrap;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+/* Tableau avec des colonnes à retour à la ligne : il prend toute la largeur */
+.post-content table:has(.break-word) { width: 100%; }
+
+.post-content th,
+.post-content td {
+  padding: 0.55rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.post-content th { font-weight: 600; color: var(--navy); background: var(--blue-pale); }
+.post-content th strong { color: inherit; }
+.post-content tbody tr:last-child > * { border-bottom: 0; }
+.post-content tbody tr:nth-child(even) { background: #fafbfd; }
+.post-content tbody tr:hover { background: var(--green-pale); }
+/* Tableaux pandas : index en gras discret, nombres alignés à droite */
+.post-content .dataframe tbody th { background: transparent; color: var(--muted); }
+.post-content .dataframe td { text-align: right; font-variant-numeric: tabular-nums; }
+
+.post-content .break-word {
+  min-width: 14rem;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.post-content table.table-no-scroll {
+  display: table;
+  width: 100%;
+  table-layout: auto;
+  white-space: normal;
+  word-break: break-word;
+}
+
+
+/* 13. Table des matières flottante -------------------------------------------
+   Générée par [TOC] dans le markdown, déplacée dans .toc-rail par blog.js. */
+
+.toc {
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  background: var(--ghost);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.toc .toctitle {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+}
+.toc ul { margin: 0; padding: 0; list-style: none; }
+.toc li { margin: 0; }
+.toc a {
+  display: block;
+  padding: 0.3rem 0 0.3rem 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-left: 2px solid var(--line);
+  transition: color 0.15s, border-color 0.15s;
+}
+.toc ul ul a { padding-left: 1.8rem; font-size: 0.95em; }
+.toc ul ul ul a { padding-left: 2.7rem; }
+.toc a:hover { color: var(--blue); border-color: var(--blue); }
+.toc a.is-active { color: var(--green-dark); font-weight: 600; border-color: var(--green); }
+
+@media (min-width: 1280px) {
+  .toc-rail .toc {
+    position: sticky;
+    top: calc(var(--nav-height) + 1.5rem);
+    max-width: 17rem;
+    max-height: calc(100vh - var(--nav-height) - 3rem);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+
+/* 14. Encart « Statoscop » dans les articles ----------------------------------
+   Dans le markdown : un blockquote suivi de
+   <div class="d-flex justify-content-center mt-4"> avec des
+   <a class="btn btn-primary btn-custom">. Les deux sont réunis en une carte
+   et les boutons prennent le style de ceux du site. */
+
+.post-content blockquote:has(+ .d-flex) {
+  margin-bottom: 0;
+  padding: 1.75rem 1.75rem 0.5rem;
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--navy);
+  background:
+    radial-gradient(20rem 12rem at 100% 0%, rgb(0 152 117 / 0.12), transparent 70%),
+    var(--green-pale);
+  border: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.post-content .d-flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+}
+.post-content blockquote + .d-flex {
+  margin-top: 0;
+  padding: 1rem 1.75rem 1.75rem;
+  background: var(--green-pale);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+/* Ligne vide (<p><br></p>) laissée sous l'encart */
+.post-content .d-flex + p:has(> br:only-child) { display: none; }
+
+.post-content .btn { text-decoration: none; text-transform: none; }
+.post-content .btn-primary { color: #fff; background: var(--green-dark); }
+.post-content .btn-primary:hover { color: #fff; background: var(--green-darker); }
+/* Second bouton : contour, comme les boutons secondaires du site */
+.post-content .btn-primary + .btn-primary { color: var(--blue); background: #fff; border-color: currentColor; }
+.post-content .btn-primary + .btn-primary:hover { color: #fff; background: var(--blue); border-color: var(--blue); }
+
+
+/* 15. Bas d'article (tags, partage, navigation) ------------------------------ */
+
+.article-footer { padding-block: 1.5rem 1rem; }
+.article-footer__inner {
+  display: grid;
+  gap: 1.75rem;
+  max-width: calc(var(--reading) + 2 * var(--gutter));
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.share .filters__label { margin-right: 0.25rem; }
+
+.post-nav {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.post-nav__link {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+}
+.post-nav__link:hover { border-color: var(--green); box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+.post-nav__link .eyebrow { margin-bottom: 0.4rem; font-size: 0.75rem; }
+.post-nav__link--next { text-align: right; }
+.post-nav__link--next:only-child { grid-column: -2; }
+.post-nav__title { font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; line-height: 1.35; color: var(--navy); }
+
+
+/* 16. Archives ----------------------------------------------------------------- */
+
+.archives { max-width: var(--reading); }
+.archives h2 { margin-top: 2.5rem; font-size: 1.5rem; }
+.archives ul { margin: 0; padding: 0; list-style: none; }
+.archives li { display: flex; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.archives time { flex: 0 0 9rem; font-size: 0.9rem; color: var(--muted); }
+
+
+/* 17. Bandeau d'appel à l'action ---------------------------------------------- */
+
+.section--cta { padding-block: clamp(2.5rem, 5vw, 4rem); }
+
+.cta {
+  padding: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(30rem 20rem at 100% 0%, rgb(0 152 117 / 0.55), transparent 70%),
+    var(--blue);
+  border-radius: calc(var(--radius) * 1.5);
+}
+.cta h2 { color: #fff; }
+.cta p { max-width: 38rem; margin-inline: auto; color: rgb(255 255 255 / 0.85); }
+.cta .btn-row { justify-content: center; }
+
+
+/* 18. Pied de page ------------------------------------------------------------- */
+
+.footer {
+  padding-block: 3.5rem 2rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: var(--ghost);
+  border-top: 1px solid var(--line);
+}
+.footer__grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+.footer__brand img { height: 1.75rem; width: auto; margin-bottom: 1rem; }
+.footer__title {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.footer ul { margin: 0; padding: 0; list-style: none; }
+.footer li + li { margin-top: 0.4rem; }
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--green); }
+.footer .icon-link { margin-top: 1rem; color: #fff; }
+.footer__bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.footer__bottom a { text-decoration: underline; }
+
+
+/* 19. Animations ---------------------------------------------------------------- */
+
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  @view-transition { navigation: none; }
+}
