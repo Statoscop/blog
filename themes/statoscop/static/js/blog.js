@@ -17,6 +17,18 @@ document.addEventListener("DOMContentLoaded", function () {
         toggler.setAttribute("aria-expanded", open);
     });
 
+    // En-tête mobile : les sous-menus (Prestations, langue) restent repliés
+    // et s'ouvrent au toucher ; sur grand écran ils s'ouvrent au survol (CSS).
+    nav.querySelectorAll(".dropdown-toggle").forEach(function (link) {
+        link.setAttribute("aria-expanded", "false");
+        link.addEventListener("click", function (event) {
+            if (window.matchMedia("(min-width: 992px)").matches) return;
+            event.preventDefault();
+            var expanded = link.parentElement.classList.toggle("is-expanded");
+            link.setAttribute("aria-expanded", expanded);
+        });
+    });
+
     tableOfContents();
     copyButtons();
     copyLink();
