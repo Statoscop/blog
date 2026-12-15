@@ -1,40 +1,14 @@
-/* to make lines scroll instead of wrap */
-/* from http://stackoverflow.com/a/23393920 */
-
-pre {
-  white-space: pre;
-  overflow: auto;
-  word-wrap: normal; /* horizontal scrolling */
-  -moz-border-radius: 3px;
-  -webkit-border-radius: 3px;
-  border-radius: 3px;
-  padding: 20px;
-  background: #343642;
-  color: #C1C2C3;
-}
- 
-
-.highlight pre code * {
-  white-space: inherit;    /* this sets all children inside to nowrap */
-}
-
-.highlight pre {
-  overflow-x: auto;       /* this sets the scrolling in x */
-  overflow-y: auto;       /* this sets the scrolling in y */
-  max-height: 25em;
-}
-
-.highlight pre code {
-  white-space: pre;       /* forces <code> to respect <pre> formatting */
-}
-
+/*
+ * Couleurs de la coloration syntaxique (Pygments), aux couleurs de Statoscop.
+ * Le cadre des blocs de code est défini dans ../blog.css (section 11).
+ */
 
 /*
  * GitHub style for Pygments syntax highlighter, for use with Jekyll
  * Courtesy of GitHub.com
  */
 
-.highlight pre, pre, .highlight .hll { background-color: #f8f8f8; border: 1px solid #ccc; padding: 6px 10px; border-radius: 3px; }
+.highlight .hll { background-color: #fff6c7; }
 .highlight .c { color: rgb(0,152,117); font-style: italic; }
 .highlight .err { color: rgb(52,107,179); background-color: #e3d2d2; }
 .highlight .k { color: rgb(52,107,179); font-weight: bold; }

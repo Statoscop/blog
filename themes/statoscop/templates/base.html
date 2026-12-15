@@ -2,88 +2,39 @@
 <html lang="{{ DEFAULT_LANG }}">
 
 <head>
-  {% block title %}
-  <title>Études de cas en R et Python - Le blog de Statoscop</title>
-  {% endblock title %}
-  {% block head %}
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <meta name="description" content="Le blog statistiques et data science de la coopérative Statoscop" />
-  <meta name="author" content="" />
-
-  <!-- Font Awesome icons (free version)-->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Google fonts-->
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
-  <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
-
-
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {# Titre et description : redéfinis par chaque template #}
+  <title>{% block title %}Études de cas en R et Python - Le blog de Statoscop{% endblock title %}</title>
+  <meta name="description" content="{% block description %}Le blog statistiques et data science de la coopérative Statoscop : études de cas en R et Python.{% endblock description %}" />
+  <link rel="icon" type="image/x-icon" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/images/favicon-v1.ico" />
+  <meta name="referrer" content="origin" />
+  <meta name="generator" content="Pelican" />
   {% if GOOGLE_SITE_VERIFICATION %}
   <meta name="google-site-verification" content="{{ GOOGLE_SITE_VERIFICATION }}">
   {% endif %}
-
-  <!-- <title>Le blog de Statoscop - études de cas en R et Python</title> -->
-  <link rel="icon" type="image/x-icon" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/images/favicon-v1.ico" />
-
-
-  <meta name="HandheldFriendly" content="True" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="origin" />
-  <meta name="generator" content="Pelican" />
   {% block canonical_url %}<link href="{{ SITEURL }}/" rel="canonical" />{% endblock canonical_url %}
 
-  <!-- Feed -->
-  {% for name,link in SOCIAL if name.lower() in ['rss', 'rss-square', 'feed'] %}
-      <link href="{{ link }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} Full Atom Feed" />
-  {% else %}
-      {% if FEED_ALL_ATOM %}
-        <link href="{{ FEED_DOMAIN }}/{{ FEED_ALL_ATOM }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} Full Atom Feed" />
-      {% endif %}
-      {% if FEED_ALL_RSS %}
-          <link href="{{ FEED_DOMAIN }}/{{ FEED_ALL_RSS }}" type="application/rss+xml" rel="alternate" title="{{ SITENAME }} Full RSS Feed" />
-      {% endif %}
-      {% if FEED_ATOM %}
-          <link href="{{ FEED_DOMAIN }}/{{ FEED_ATOM }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} Atom Feed" />
-      {% endif %}
-      {% if FEED_RSS %}
-          <link href="{{ FEED_DOMAIN }}/{{ FEED_RSS }}" type="application/rss+xml" rel="alternate" title="{{ SITENAME }} RSS Feed" />
-      {% endif %}
-      {% if CATEGORY_FEED_ATOM and category %}
-          <link href="{{ FEED_DOMAIN }}/{{ CATEGORY_FEED_ATOM|format(slug=category.slug) }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} Categories Atom Feed" />
-      {% endif %}
-      {% if CATEGORY_FEED_RSS and category %}
-          <link href="{{ FEED_DOMAIN }}/{{ CATEGORY_FEED_RSS|format(slug=category.slug) }}" type="application/rss+xml" rel="alternate" title="{{ SITENAME }} Categories RSS Feed" />
-      {% endif %}
-      {% if TAG_FEED_ATOM and tag %}
-          <link href="{{ FEED_DOMAIN }}/{{ TAG_FEED_ATOM|format(slug=tag.slug) }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} Tags Atom Feed" />
-      {% endif %}
-      {% if TAG_FEED_RSS and tag %}
-          <link href="{{ FEED_DOMAIN }}/{{ TAG_FEED_RSS|format(slug=tag.slug) }}" type="application/rss+xml" rel="alternate" title="{{ SITENAME }} Tags RSS Feed" />
-      {% endif %}
-  {% endfor %}
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/styles-v1.css" type="text/css" rel="stylesheet" /> 
-  <link href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/style-blog.css" type="text/css" rel="stylesheet" /> 
-  <!-- Code highlight color scheme -->
-  {% if COLOR_SCHEME_CSS %}
-      <link href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/code_blocks/{{ COLOR_SCHEME_CSS }}" rel="stylesheet">
-  {% else %}
-      <link href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/code_blocks/github.css" rel="stylesheet">
+  <!-- Flux -->
+  {% if FEED_ALL_ATOM %}
+  <link href="{{ FEED_DOMAIN }}/{{ FEED_ALL_ATOM }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} Full Atom Feed" />
+  {% endif %}
+  {% if FEED_ALL_RSS %}
+  <link href="{{ FEED_DOMAIN }}/{{ FEED_ALL_RSS }}" type="application/rss+xml" rel="alternate" title="{{ SITENAME }} Full RSS Feed" />
+  {% endif %}
+  {% if CATEGORY_FEED_ATOM and category %}
+  <link href="{{ FEED_DOMAIN }}/{{ CATEGORY_FEED_ATOM|format(slug=category.slug) }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} Categories Atom Feed" />
   {% endif %}
 
-  <!-- Custom fonts -->
-  <link href='https://fonts.googleapis.com/css?family=Montserrat:400,300' rel='stylesheet' type='text/css' />
-  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css" />
+  {% block head %}{% endblock head %}
 
-  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-  <!-- [if lt IE 9]>
-    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-  ![endif] -->
-  {% endblock head %}
+  <!-- Polices hébergées localement (mêmes fichiers que statoscop.fr) -->
+  <link rel="preload" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/blog.css" rel="stylesheet" />
+  <!-- Couleurs de la coloration syntaxique -->
+  <link href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/code_blocks/{{ COLOR_SCHEME_CSS or 'github.css' }}" rel="stylesheet" />
+  <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/blog.js" defer></script>
 
   <!-- Matomo -->
   <script>
@@ -100,98 +51,110 @@
     })();
   </script>
   <!-- End Matomo Code -->
-
-  
-
 </head>
-<!-- TODO : Body class -->
-  <body id="page-top">
-    <!-- Navigation-->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-      <div class="container">
 
-        <a class="navbar-brand" href="https://statoscop.fr"><img src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/images/logo-statoscop-v1.png" alt="Statoscop.logo"></a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+<body>
+    <!-- En-tête : identique à celui de statoscop.fr (voir blog.css, section 4) -->
+    <nav class="navbar" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand" href="https://statoscop.fr"><img src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/images/logo-statoscop.webp" alt="Statoscop" width="266" height="32"></a>
+        <button class="navbar-toggler" type="button" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Menu">
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-          <ul class="navbar-nav text-uppercase ml-auto">
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger {% block navbar_home_active %}{% endblock %}" href="https://statoscop.fr"> Accueil </a>
+        <div class="navbar-collapse" id="navbarResponsive">
+          <ul class="navbar-nav">
+              <li class="nav-item">
+                  <a class="nav-link" href="https://statoscop.fr">Accueil</a>
               </li>
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger {% block navbar_about_active %}{% endblock %}" href="https://statoscop.fr/about"> À propos </a>
+              <li class="nav-item">
+                  <a class="nav-link" href="https://statoscop.fr/about">À propos</a>
               </li>
-              <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle font-weight-bold {% block navbar_prestas_active %}{% endblock %}"
-                  id="navbarDropdownMenuLink" aria-haspopup="true" aria-expanded="false"> Prestations </a>
-                  <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+              <li class="nav-item">
+                  <a class="nav-link dropdown-toggle" tabindex="0" aria-haspopup="true">Prestations</a>
+                  <ul class="dropdown-menu">
                       <li><a class="dropdown-item" href="https://statoscop.fr/etudes">Conseils & études statistiques</a></li>
                       <li><a class="dropdown-item" href="https://statoscop.fr/recodages">Migrations de code & Recodages</a></li>
                       <li><a class="dropdown-item" href="https://statoscop.fr/formations">Formations</a></li>
                       <li><a class="dropdown-item" href="https://statoscop.fr/applis">Dashboards & Applications</a></li>
                   </ul>
               </li>
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger {% block navbar_contact_active %}{% endblock %}" href="https://statoscop.fr/contact">Contact</a>
+              <li class="nav-item">
+                  <a class="nav-link" href="https://statoscop.fr/contact">Contact</a>
               </li>
-              <li class="nav-item font-weight-bold">
-                  <a class="nav-link js-scroll-trigger {% block navbar_blog_active %}{% endblock %}" href="https://blog.statoscop.fr/">Le blog</a>
+              <li class="nav-item">
+                  <a class="nav-link active" href="https://blog.statoscop.fr/">Le blog</a>
               </li>
-              <li class="nav-item dropdown">
-                  <a class="nav-link dropdown-toggle font-weight-bold" id="navbarLangMenuLink" aria-haspopup="true" aria-expanded="false" title="Français">
+              <li class="nav-item">
+                  <a class="nav-link dropdown-toggle" tabindex="0" aria-haspopup="true" title="Français">
                       <img class="lang-flag" src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/images/flags/fr.svg" alt="Français">
                   </a>
-                  <ul class="dropdown-menu lang-menu" aria-labelledby="navbarLangMenuLink">
-                      <li><a class="dropdown-item active" href="{{ SITEURL }}/" title="Français"><img class="lang-flag" src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/images/flags/fr.svg" alt="Français"></a></li>
+                  <ul class="dropdown-menu lang-menu">
+                      <li><a class="dropdown-item" href="{{ SITEURL }}/" hreflang="fr" lang="fr" title="Français"><img class="lang-flag" src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/images/flags/fr.svg" alt="Français"></a></li>
                   </ul>
               </li>
           </ul>
-      </div>
+        </div>
       </div>
     </nav>
-    
-    {% block header %}{% endblock %}
-    {% block content %}{% endblock %}
-    
-    {% block footer %}
-        <!-- Footer-->
-        <footer class="footer py-4">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-4 text-lg-left"> © Statoscop<br> 3 rue Jacques Roudil 31300 Toulouse</div>
-                    <div class="col-lg-4 my-3 my-lg-0">
-                        <a class="btn btn-dark btn-social mx-2" href="https://fr.linkedin.com/company/statoscop" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                    </div>
-                    <div class="col-lg-4 text-lg-left"> 
-                        Blog publié avec <a class="js-scroll-trigger text-info" href="https://docs.getpelican.com/en/latest/"  target="_blank">Pelican</a> et
-                        déployé sur <a class="js-scroll-trigger text-info" href="https://pages.github.com/"  target="_blank">Github Pages</a>.
-                    </div>
-                </div>
+
+    <main>
+      {% block content %}{% endblock %}
+
+      {% block cta %}
+      <!-- Bandeau d'appel à l'action, comme sur statoscop.fr -->
+      <section class="section section--cta">
+        <div class="container">
+          <div class="cta">
+            <h2>Un projet, une question ?</h2>
+            <p>Nous c'est Antoine et Louis, une coopérative de statisticiens et data scientists. Nous sommes à votre disposition pour échanger sur vos idées et projets !</p>
+            <div class="btn-row">
+              <a href="https://statoscop.fr/contact" class="btn btn--light">Nous contacter</a>
+              <a href="https://statoscop.fr/#besoins" class="btn btn--ghost-light">Nos services</a>
             </div>
-        </footer>
-    {% endblock %}
+          </div>
+        </div>
+      </section>
+      {% endblock %}
+    </main>
 
-    <!-- Bootstrap core JS-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
-    <!-- Third party plugin JS-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
-    <script type="text/javascript" src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/script.js"></script>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <img src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/images/logo-statoscop.webp" alt="Statoscop" width="233" height="28" loading="lazy">
+            <p>Statisticiens freelance à Toulouse et Bayonne organisés en coopérative pour vous accompagner dans l'analyse de vos données</p>
+            <a class="icon-link" href="https://fr.linkedin.com/company/statoscop" target="_blank" rel="noopener" aria-label="LinkedIn">{% include 'partials/icon_linkedin.svg' %}</a>
+          </div>
+          <div>
+            <p class="footer__title">Prestations</p>
+            <ul>
+              <li><a href="https://statoscop.fr/etudes">Conseils & études statistiques</a></li>
+              <li><a href="https://statoscop.fr/recodages">Migrations de code & Recodages</a></li>
+              <li><a href="https://statoscop.fr/formations">Formations</a></li>
+              <li><a href="https://statoscop.fr/applis">Dashboards & Applications</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer__title">Statoscop</p>
+            <ul>
+              <li><a href="https://statoscop.fr/about">À propos</a></li>
+              <li><a href="https://statoscop.fr/contact">Contact</a></li>
+              <li><a href="{{ SITEURL }}/">Le blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer__title">Nous trouver</p>
+            <p>63 bis boulevard Richard Wagner<br>31300 Toulouse</p>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          © Statoscop · Blog publié avec <a href="https://docs.getpelican.com/" target="_blank" rel="noopener">Pelican</a>
+          et déployé sur <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>.
+        </div>
+      </div>
+    </footer>
 
-    {% if JS_OVERRIDE %}
-      <!-- Script specified by the user -->
-      {% for js in JS_OVERRIDE %}
-        {% if js|lower|truncate(4, True, '') == "http" %}
-            {% set js = js %}
-        {% else %}
-            {% set js = SITEURL+"/"+js %}
-        {% endif %}
-      <script type="text/javascript"  src="{{ js }}"></script>
-      {% endfor %}
-    {% endif %}
     {% include 'partials/analytics.js' %}
-    {% include 'partials/disqus.js' %}
-  </body>
+</body>
 </html>

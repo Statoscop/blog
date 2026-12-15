@@ -1,0 +1,15 @@
+{# Éléments réutilisés dans plusieurs templates #}
+
+{# Nom affiché d'un auteur #}
+{% macro author_name(author) -%}
+{%- if AUTHORS_BIO and author.name.lower() in AUTHORS_BIO -%}
+{{ AUTHORS_BIO[author.name.lower()].name or author.name }}
+{%- else -%}
+{{ author.name | title }}
+{%- endif -%}
+{%- endmacro %}
+
+{# Temps de lecture estimé (~200 mots par minute) #}
+{% macro reading_time(article) -%}
+{{ [((article.content|striptags|wordcount) / 200)|round(0, 'ceil')|int, 1]|max }} min de lecture
+{%- endmacro %}

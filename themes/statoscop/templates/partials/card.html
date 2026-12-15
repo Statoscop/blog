@@ -1,0 +1,25 @@
+{# Carte d'un article dans les listes (accueil, catégorie, auteur, tag) #}
+{% set cats = article.categories if article.categories is defined else [article.category] %}
+<article class="post-card">
+  <div class="post-card__media">
+    {% if article.cover %}
+    <img src="{{ SITEURL }}/{{ article.cover }}" alt="" loading="lazy">
+    {% endif %}
+  </div>
+  <div class="post-card__body">
+    <ul class="chips" aria-label="Catégories">
+      {% for cat in cats %}<li><a class="chip" href="{{ SITEURL }}/{{ cat.url }}">{{ cat }}</a></li>{% endfor %}
+    </ul>
+    <h2 class="post-card__title"><a href="{{ SITEURL }}/{{ article.url }}" rel="bookmark">{{ article.title }}</a></h2>
+    {% if article.summary %}
+    <p class="post-card__excerpt">{{ article.summary|striptags|truncate(220) }}</p>
+    {% endif %}
+    <p class="post-meta">
+      {% for author in article.authors %}<a href="{{ SITEURL }}/{{ author.url }}">{{ m.author_name(author) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+      <span aria-hidden="true">·</span>
+      {{ m.reading_time(article) }}
+    </p>
+  </div>
+</article>

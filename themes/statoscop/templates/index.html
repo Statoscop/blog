@@ -1,49 +1,13 @@
 {% extends "base.html" %}
 
 {% block head %}
-    {{ super() }}
     {% include 'partials/og.html' %}
     {% include 'partials/jsonld.html' %}
 {% endblock %}
 
-{% block navbar_blog_active %}active{% endblock %}
-
-
-{% block header %}
-<section class="page-section" id="home">
-
-      <!-- {% if selected_cover %}-->
-        <!-- <div class="blog-cover cover" style="background-image: url('{{ selected_cover }}')"> -->
-      <!-- {% elif selected_color %}
-        <div class="blog-cover cover" style="background-color: url('{{ selected_color }}')">
-      {% endif %}  -->
-
-    <div class="nav_index"><span class="nav_indextitle">Par catégorie</span>
-      <ul>
-        {% for cat, articles in categories|sort %}
-          <li><a href="/{{ cat.url }}">{{ cat }} ({{ articles|count }} article{% if articles|length > 1 %}s{% endif %})</a></li>
-        {% endfor %}
-      </ul>
-      
-      <!-- <span class="nav_title">Par tag</span>
-      {% for tag, articles in tags|sort %}
-            <a href="/{{ tag.url }}">{{ tag }} ({{ articles|count }} article{% if articles|length > 1 %}s{% endif %})</a>
-      {% endfor %} -->
-    </div>
-
-
-
-{% endblock header %}
-
-
 {% block content %}
-
-<div id="index" class="container">
-    <h1 class="blog-name">Statistiques et Data Science : Études de cas en R et Python</a></h1>
-  {% include "partials/loop.html" %}
-
-</div>
-
+  {% set list_eyebrow = "Le blog de Statoscop" %}
+  {% set list_title = "Statistiques et data science : études de cas en R et Python" %}
+  {% set list_lead = "Méthodes statistiques, machine learning, dataviz et bonnes pratiques de code, expliquées à partir d'exemples concrets." %}
+  {% include 'partials/listing.html' %}
 {% endblock content %}
-
-</section>

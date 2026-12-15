@@ -1,216 +1,91 @@
 {% extends "base.html" %}
+{% import 'partials/macros.html' as m with context %}
 
-{% block title %}<title>{{ article.title }}</title>{% endblock %}
-
-{# <!-- Choosing cover image --> #}
-{% if article.cover %}
-  {% if article.cover|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = article.cover %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+article.cover %}
-  {% endif %}
-{% elif article.og_image %}
-  {% if article.og_image|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = article.og_image %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+article.og_image %}
-  {% endif %}
-{% elif article.color %}
-  {% set selected_color = article.color %}
-{% elif HEADER_COVER %}
-  {% if HEADER_COVER|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = HEADER_COVER %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+HEADER_COVER %}
-  {% endif %}
-{% elif HEADER_COLOR %}
-  {% set selected_color = HEADER_COLOR %}
-{% endif %}
-
+{% block title %}{{ article.title|striptags }}{% endblock %}
+{% block description %}{% if article.headline %}{{ article.headline }}{% elif article.summary %}{{ article.summary|striptags|truncate(160) }}{% endif %}{% endblock %}
 {% block canonical_url %}<link href="{{ SITEURL }}/{{ article.url }}" rel="canonical" />{% endblock canonical_url %}
+
 {% block head %}
-  {{ super() }}
-
-  {% for keyword in article.keywords %}
-    <meta name="keywords" content="{{keyword}}" >
-  {% endfor %}
-
-  {% if description %}
-    <meta name="description" content="{{ description }}">
-  {% elif article.headline %}
-    <meta name="description" content="{{ article.headline }}">
-  {% elif article.summary %}
-    <meta name="description" content="{{ article.summary|striptags|truncate(140) }}">
-  {% endif %}
-
+  {% if article.keywords %}<meta name="keywords" content="{{ article.keywords|join(', ') }}">{% endif %}
   {% for author in article.authors %}
-    <meta name="author" content="{{ author }}">
+  <meta name="author" content="{{ author }}">
   {% endfor %}
-
-  {% for tag in article.tags %}
-    <meta name="tags" content="{{tag}}">
-  {% endfor %}
-
   {% include 'partials/og_article.html' %}
   {% include 'partials/jsonld_article.html' %}
 {% endblock %}
 
-{% block navbar_blog_active %}active{% endblock %}
-
-{% block header %}
-
-{% endblock header %}
-
 {% block content %}
+{% set cats = article.categories if article.categories is defined else [article.category] %}
 
-    <!-- Post content -->
-    <main class="content" role="main">
-      
-      <div>
-      </div>
+<header class="article-hero">
+  <div class="container article-hero__inner">
+    <a class="back-link" href="{{ SITEURL }}/">← Tous les articles</a>
+    <ul class="chips" aria-label="Catégories">
+      {% for cat in cats %}<li><a class="chip" href="{{ SITEURL }}/{{ cat.url }}">{{ cat }}</a></li>{% endfor %}
+    </ul>
+    <h1 class="article-title">{{ article.title }}</h1>
+    {% if article.headline %}
+    <p class="lead">{{ article.headline }}</p>
+    {% elif article.summary %}
+    <p class="lead">{{ article.summary|striptags }}</p>
+    {% endif %}
+    <p class="post-meta">
+      {% for author in article.authors %}<a href="{{ SITEURL }}/{{ author.url }}">{{ m.author_name(author) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+      {% if article.modified %}
+      <span aria-hidden="true">·</span> mis à jour le {{ article.locale_modified }}
+      {% endif %}
+      <span aria-hidden="true">·</span>
+      {{ m.reading_time(article) }}
+    </p>
+  </div>
+</header>
 
-      <article class="post">
-        <div class="inner">
+<div class="article-layout">
+  <article class="post-content" id="post-content">
+    {{ article.content }}
+  </article>
+  {# La table des matières ([TOC] dans le markdown) est déplacée ici par blog.js #}
+  <aside class="toc-rail" id="toc-rail" aria-label="Sommaire"></aside>
+</div>
 
+<footer class="article-footer">
+  <div class="container article-footer__inner">
+    {% if article.tags %}
+    <ul class="pills pills--small" aria-label="Tags">
+      {% for tag in article.tags %}<li><a class="pill" href="{{ SITEURL }}/{{ tag.url }}">#{{ tag }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
 
+    <div class="share">
+      <span class="filters__label">Partager</span>
+      <a class="icon-link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ SITEURL|urlencode }}/{{ article.url|urlencode }}" target="_blank" rel="noopener" aria-label="Partager sur LinkedIn">{% include 'partials/icon_linkedin.svg' %}</a>
+      <button class="btn btn--secondary btn--small" type="button" data-copy-url>Copier le lien</button>
+    </div>
 
-
-            <section class="post-content">
-              <h1 class="post-title">{{ article.title }}</h1>
-                <!-- Le titres et meta infos-->
-                {% if article.headline %}
-                    <span class="blog-description">{{ article.headline }}</span>
-                {% endif %}
-                <span class="post-meta">
-                    {% for author in article.authors %}
-                        {% set author_name = author.name | title %}
-                        {% if AUTHORS_BIO and author.name.lower() in AUTHORS_BIO %}
-                            {% set author_name = AUTHORS_BIO[author.name.lower()].name or author.name %}
-                        {% endif %}
-                        <a href="{{ SITEURL }}/{{ author.url }}">{{ author_name }}</a>
-                    {% endfor %}
-                    | <time datetime="{{ article.locale_date }}">{{ article.locale_date }}</time>
-                </span>
-                {% if article.modified %}
-                    <span class="post-meta"> | Updated on {{ article.locale_modified }}</span>
-                {% endif %}
-
-                <!--Table des matieres
-                {% if article.toc %}
-                {{ article.toc }}
-                {% endif %}-->
-                
-                {{article.content}}
-            </section>
-
-            <section class="post-info">
-                <div class="post-share">
-                    <a class="twitter" href="https://twitter.com/share?text={{ article.title }}&amp;url={{ SITEURL }}/{{ article.url }}" onclick="window.open(this.href, 'twitter-share', 'width=550,height=235');return false;">
-                    <i class="ic ic-twitter"></i><span class="hidden">Twitter</span>
-                    </a>
-                    <div class="clear"></div>
-                </div>
-
-                {% if article.tags %}
-                <aside class="post-tags">
-                    {% for tag in article.tags %}<a href="{{ SITEURL }}/{{ tag.url }}">{{ tag | escape }}</a>{% if not loop.last %}{% endif %}{% endfor %}
-                </aside>
-                {% endif %}
-
-                <div class="clear"></div>
-
-                {% for author in article.authors %}
-                {% if AUTHORS_BIO and author.name.lower() in AUTHORS_BIO %}
-                <aside class="post-author">
-                    {% set author_name = AUTHORS_BIO[author.name.lower()].name or author.name %}
-                    {% set author_avatar = AUTHORS_BIO[author.name.lower()].image %}
-                    {% if  author_avatar %}
-
-                        {% if author_avatar|lower|truncate(4, True, '') != "http" %}
-                            {% set author_avatar = SITEURL+"/"+author_avatar %}
-                        {% endif %}
-
-                        <figure class="post-author-avatar">
-                            <img src="{{author_avatar}}" alt="{{author_name}}" />
-                        </figure>
-                    {% endif %}
-                    <div class="post-author-bio">
-                        <h4 class="post-author-name"><a href="{{ SITEURL }}/{{author.url}}">{{author_name}}</a></h4>
-                        {% if AUTHORS_BIO[author.name.lower()].bio %}
-                            <p class="post-author-about">{{AUTHORS_BIO[author.name.lower()].bio}}</p>
-                        {% endif %}
-                        {% if AUTHORS_BIO[author.name.lower()].location %}
-                            <span class="post-author-location"><i class="ic ic-location"></i> {{AUTHORS_BIO[author.name.lower()].location}}</span>
-                        {% endif %}
-                        {% if AUTHORS_BIO[author.name.lower()].website %}
-                            <span class="post-author-website"><a href="{{AUTHORS_BIO[author.name.lower()].website}}"><i class="ic ic-link"></i> Website</a></span>
-                        {% endif %}
-                        <!-- Social linkes in alphabet order. -->
-                        {% if AUTHORS_BIO[author.name.lower()].facebook %}
-                            <span class="post-author-facebook"><a target="_blank" href="https://facebook.com/{{AUTHORS_BIO[author.name.lower()].facebook}}"><i class="ic ic-facebook"></i> Facebook</a></span>
-                        {% endif %}
-                        {% if AUTHORS_BIO[author.name.lower()].github %}
-                            <span class="post-author-github"><a target="_blank" href="https://github.com/{{AUTHORS_BIO[author.name.lower()].github}}"><i class="ic ic-link"></i> GitHub</a></span>
-                        {% endif %}
-                        {% if AUTHORS_BIO[author.name.lower()].linkedin %}
-                            <span class="post-author-linkedin"><a target="_blank" href="https://www.linkedin.com/in/{{AUTHORS_BIO[author.name.lower()].linkedin}}"><i class="ic ic-link"></i> LinkedIn</a></span>
-                        {% endif %}
-                        {% if AUTHORS_BIO[author.name.lower()].twitter %}
-                            <span class="post-author-twitter"><a target="_blank" href="https://twitter.com/{{AUTHORS_BIO[author.name.lower()].twitter}}"><i class="ic ic-twitter"></i> Twitter</a></span>
-                        {% endif %}
-                    </div>
-                    <div class="clear"></div>
-                </aside>
-                {% endif %}
-                {% endfor %}
-
-                </section>
-
-                {% if DISQUS_SITENAME and SITEURL and article.status != "draft" %}
-                <script type="text/javascript">
-                    var disqus = '{{ DISQUS_SITENAME }}';
-                    var disqus_shortname = '{{ DISQUS_SITENAME }}';
-                    {% if article.disqus_identifier %}
-                    var disqus_identifier = '{{ article.disqus_identifier }}';
-                    {% else %}
-                    var disqus_identifier = '/{{ article.url }}';
-                    {% endif %}
-                    var disqus_url = '{{ SITEURL }}/{{ article.url }}';
-                </script>
-                <noscript>Please enable JavaScript to view the comments.</noscript>
-                <section class="post-comments">
-                    {% if article.disqus_identifier %}
-                        <a id="show-disqus" class="post-comments-activate" data-disqus-identifier="{{ article.disqus_identifier }}" >Show Comments</a>
-                    {% else %}
-                        <a id="show-disqus" class="post-comments-activate" data-disqus-identifier="/{{ article.url }}" >Show Comments</a>
-                    {% endif %}
-                    <div id="disqus_thread"></div>
-                </section>
-                {% endif %}
-
-                <aside class="post-nav">
-                    {% if article.next_article %}
-                    <a class="post-nav-next" href="{{ SITEURL }}/{{ article.next_article.url}}">
-                        <section class="post-nav-teaser">
-                            <i class="ic ic-arrow-left"></i>
-                                <h2 class="post-nav-title">{{ article.next_article.title }}</h2>
-                            <p class="post-nav-excerpt">{{ article.next_article.summary|striptags|truncate(90) }}</p>
-                        </section>
-                    </a>
-                    {% endif %}
-                    {% if article.prev_article %}
-                    <a class="post-nav-prev" href="{{ SITEURL }}/{{ article.prev_article.url}}">
-                        <section class="post-nav-teaser">
-                            <i class="ic ic-arrow-right"></i>
-                                <h2 class="post-nav-title">{{ article.prev_article.title }}</h2>
-                            <p class="post-nav-excerpt">{{ article.prev_article.summary|striptags|truncate(90) }}</p>
-                        </section>
-                    </a>
-                    {% endif %}
-                    <div class="clear"></div>
-                </aside>
-
-            </div>
-        </article>
-    </main>
+    {# Articles voisins (la liste « articles » est triée du plus récent au plus ancien) #}
+    {% set ns = namespace(newer=None, older=None, found=False) %}
+    {% for a in articles %}
+      {% if ns.found and not ns.older %}{% set ns.older = a %}{% endif %}
+      {% if a == article %}{% set ns.found = True %}{% elif not ns.found %}{% set ns.newer = a %}{% endif %}
+    {% endfor %}
+    {% if ns.older or ns.newer %}
+    <nav class="post-nav" aria-label="Autres articles">
+      {% if ns.older %}
+      <a class="post-nav__link" href="{{ SITEURL }}/{{ ns.older.url }}" rel="prev">
+        <span class="eyebrow">← Article plus ancien</span>
+        <span class="post-nav__title">{{ ns.older.title }}</span>
+      </a>
+      {% endif %}
+      {% if ns.newer %}
+      <a class="post-nav__link post-nav__link--next" href="{{ SITEURL }}/{{ ns.newer.url }}" rel="next">
+        <span class="eyebrow">Article plus récent →</span>
+        <span class="post-nav__title">{{ ns.newer.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</footer>
 {% endblock content %}
